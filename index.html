@@ -614,8 +614,25 @@ footer{background:transparent}
 .catalog-more-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:680px){.ambient-meteor{width:46px}.ambient-water{left:15%;right:16%}.experience-landscape:after{opacity:.1}}
 @media(prefers-reduced-motion:reduce){#sky .ambient-effects,.wave .ambient-tracer{display:none!important}}
+
+/* The original artwork is animated in-place; the original CSS background is the fallback. */
+#sky .landscape-motion,#sky .landscape-vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0}
+#sky .landscape-motion{display:block;transition:opacity .45s ease}
+#sky .landscape-vignette{background:radial-gradient(ellipse at center,#0115218a,transparent 70%);transition:opacity .45s ease}
+#sky.landscape-active .landscape-motion,#sky.landscape-active .landscape-vignette{opacity:1}
+.wave .ambient-tracer{animation-duration:var(--tracer-duration,29s);stroke-width:var(--tracer-width,2.5);filter:drop-shadow(0 0 3px currentColor)}
+.footer-main .notes summary{width:max-content;max-width:100%;margin-inline:auto;padding:10px 15px;transform-origin:center;transition:transform .28s cubic-bezier(.22,.75,.24,1),color .25s}
+@media(hover:hover) and (pointer:fine){
+ .footer-main .notes summary:hover{transform:translateY(-4px) scale(1.07);color:#effff4}
+ .footer-main .notes summary:hover svg{filter:drop-shadow(0 0 4px #ff627570)}
+}
+.footer-main .notes summary:focus-visible{transform:translateY(-3px) scale(1.05)}
+@media(prefers-reduced-motion:reduce){
+ #sky .landscape-motion,#sky .landscape-vignette{display:none!important}
+ .footer-main .notes summary:hover,.footer-main .notes summary:focus-visible{transform:none!important}
+}
 </style></head>
-<body><div id="sky" aria-hidden="true"><div class="ambient-effects"><div class="ambient-haze"></div><div class="ambient-meteor"></div><div class="ambient-meteor second"></div><div class="ambient-water"></div></div></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
+<body><div id="sky" aria-hidden="true"><canvas class="landscape-motion"></canvas><div class="landscape-vignette"></div><div class="ambient-effects"><div class="ambient-haze"></div><div class="ambient-meteor"></div><div class="ambient-meteor second"></div><div class="ambient-water"></div></div></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
 <main><div id="home"><div class="intro">
 <div class="rule"><svg viewBox="-160 -160 320 320" aria-hidden="true" fill="none" stroke="currentColor" width="62" stroke-width="3"><circle r="92"/><circle r="111"/><circle r="116"/><circle r="142"/><path transform="rotate(0)" d="M0 -116V-134"/><path transform="rotate(5)" d="M0 -116V-123"/><path transform="rotate(10)" d="M0 -116V-123"/><path transform="rotate(15)" d="M0 -116V-134"/><path transform="rotate(20)" d="M0 -116V-123"/><path transform="rotate(25)" d="M0 -116V-123"/><path transform="rotate(30)" d="M0 -116V-134"/><path transform="rotate(35)" d="M0 -116V-123"/><path transform="rotate(40)" d="M0 -116V-123"/><path transform="rotate(45)" d="M0 -116V-134"/><path transform="rotate(50)" d="M0 -116V-123"/><path transform="rotate(55)" d="M0 -116V-123"/><path transform="rotate(60)" d="M0 -116V-134"/><path transform="rotate(65)" d="M0 -116V-123"/><path transform="rotate(70)" d="M0 -116V-123"/><path transform="rotate(75)" d="M0 -116V-134"/><path transform="rotate(80)" d="M0 -116V-123"/><path transform="rotate(85)" d="M0 -116V-123"/><path transform="rotate(90)" d="M0 -116V-134"/><path transform="rotate(95)" d="M0 -116V-123"/><path transform="rotate(100)" d="M0 -116V-123"/><path transform="rotate(105)" d="M0 -116V-134"/><path transform="rotate(110)" d="M0 -116V-123"/><path transform="rotate(115)" d="M0 -116V-123"/><path transform="rotate(120)" d="M0 -116V-134"/><path transform="rotate(125)" d="M0 -116V-123"/><path transform="rotate(130)" d="M0 -116V-123"/><path transform="rotate(135)" d="M0 -116V-134"/><path transform="rotate(140)" d="M0 -116V-123"/><path transform="rotate(145)" d="M0 -116V-123"/><path transform="rotate(150)" d="M0 -116V-134"/><path transform="rotate(155)" d="M0 -116V-123"/><path transform="rotate(160)" d="M0 -116V-123"/><path transform="rotate(165)" d="M0 -116V-134"/><path transform="rotate(170)" d="M0 -116V-123"/><path transform="rotate(175)" d="M0 -116V-123"/><path transform="rotate(180)" d="M0 -116V-134"/><path transform="rotate(185)" d="M0 -116V-123"/><path transform="rotate(190)" d="M0 -116V-123"/><path transform="rotate(195)" d="M0 -116V-134"/><path transform="rotate(200)" d="M0 -116V-123"/><path transform="rotate(205)" d="M0 -116V-123"/><path transform="rotate(210)" d="M0 -116V-134"/><path transform="rotate(215)" d="M0 -116V-123"/><path transform="rotate(220)" d="M0 -116V-123"/><path transform="rotate(225)" d="M0 -116V-134"/><path transform="rotate(230)" d="M0 -116V-123"/><path transform="rotate(235)" d="M0 -116V-123"/><path transform="rotate(240)" d="M0 -116V-134"/><path transform="rotate(245)" d="M0 -116V-123"/><path transform="rotate(250)" d="M0 -116V-123"/><path transform="rotate(255)" d="M0 -116V-134"/><path transform="rotate(260)" d="M0 -116V-123"/><path transform="rotate(265)" d="M0 -116V-123"/><path transform="rotate(270)" d="M0 -116V-134"/><path transform="rotate(275)" d="M0 -116V-123"/><path transform="rotate(280)" d="M0 -116V-123"/><path transform="rotate(285)" d="M0 -116V-134"/><path transform="rotate(290)" d="M0 -116V-123"/><path transform="rotate(295)" d="M0 -116V-123"/><path transform="rotate(300)" d="M0 -116V-134"/><path transform="rotate(305)" d="M0 -116V-123"/><path transform="rotate(310)" d="M0 -116V-123"/><path transform="rotate(315)" d="M0 -116V-134"/><path transform="rotate(320)" d="M0 -116V-123"/><path transform="rotate(325)" d="M0 -116V-123"/><path transform="rotate(330)" d="M0 -116V-134"/><path transform="rotate(335)" d="M0 -116V-123"/><path transform="rotate(340)" d="M0 -116V-123"/><path transform="rotate(345)" d="M0 -116V-134"/><path transform="rotate(350)" d="M0 -116V-123"/><path transform="rotate(355)" d="M0 -116V-123"/><g transform="rotate(0)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(45)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(90)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(135)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(180)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(225)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(270)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(315)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><circle r="14" fill="#f1c774"/></svg></div>
 <div class="eyebrow">Engineering Physics | Tecnológico de Monterrey</div>
@@ -919,12 +936,18 @@ function blend(){
  const at=boundaries.reduce((index,y,i)=>y<h*.55?i:index,0);
  sky.style.setProperty('--ambient-strength',String(at===0?.95:document.body.classList.contains('night')?.48:[1,.29,.52,.23,.36,.45,.23,.48][at]));
 }
-// Decorate one existing line in each section with a slowly moving point.
+// Four independently phased points follow four of the already-drawn curves.
 document.querySelectorAll('section>.wave').forEach((wave,i)=>{
  const paths=[...wave.querySelectorAll('path[stroke="currentColor"]')];
- const line=paths[Math.floor(paths.length*.6)];if(!line)return;
- const dot=line.cloneNode(false);dot.removeAttribute('opacity');dot.setAttribute('class','ambient-tracer');dot.setAttribute('pathLength','100');
- dot.style.animationDelay=(-i*4)+'s';line.parentNode.append(dot);
+ const traces=[{fraction:.22,seconds:39,phase:17,width:1.9},{fraction:.42,seconds:52,phase:31,width:2.1},{fraction:.60,seconds:29,phase:4,width:2.5},{fraction:.81,seconds:44,phase:22,width:1.8}];
+ const used=new Set();
+ traces.forEach(({fraction,seconds,phase,width})=>{
+  const index=Math.min(paths.length-1,Math.floor(paths.length*fraction)),line=paths[index];
+  if(!line||used.has(line))return;used.add(line);
+  const dot=line.cloneNode(false);dot.removeAttribute('opacity');dot.removeAttribute('id');dot.setAttribute('class','ambient-tracer');dot.setAttribute('pathLength','100');
+  dot.style.setProperty('--tracer-duration',seconds+'s');dot.style.setProperty('--tracer-width',String(width));
+  dot.style.animationDelay=(-(phase+i*3.7)%seconds)+'s';line.parentNode.append(dot);
+ });
 });
 function active(){
  blend();
@@ -1324,6 +1347,167 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
   const open=card.querySelector('.project-open');
   if(open&&!card.hidden){e.preventDefault();open.click()}
  }));
+})();
+</script>
+
+<script>
+(() => {
+ const sky=document.getElementById('sky'),canvas=sky.querySelector('.landscape-motion');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let stop=()=>{},resume=()=>{};
+ const source=getComputedStyle(sky).backgroundImage.match(/url\(["']?(data:image\/webp;base64,[^"')]+)["']?\)/);
+ if(!source)return;
+ const img=new Image();
+ // Normalized image-space envelopes, so the same areas animate at all viewport sizes.
+ // Each channel controls one independently moving scene component.
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+ const ellipse=(x,y,cx,cy,rx,ry)=>{
+   const v=Math.hypot((x-cx)/rx,(y-cy)/ry);
+   return 1-smooth(.32,1,v);
+ };
+ const tree=(x,y,cx,tip,root,spread)=>{
+   const t=(y-tip)/(root-tip);
+   if(t<-.035||t>1)return 0;
+   const width=spread*(.24+.76*clamp(t));
+   const side=1-smooth(.35,1,Math.abs(x-cx)/width);
+   return side*smooth(-.035,.10,t)*(1-smooth(.20,1,t));
+ };
+ function motionMask(){
+   const w=512,h=256,data=new Uint8Array(w*h*4);
+   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+     const x=(i+.5)/w,y=(j+.5)/h;
+     // Left-hand upper wisps, then the lower-left illuminated bank of clouds.
+     const left=Math.max(ellipse(x,y,.035,.070,.105,.17),ellipse(x,y,.146,.025,.080,.100),
+       ellipse(x,y,.030,.477,.113,.142),ellipse(x,y,.115,.543,.089,.079),
+       ellipse(x,y,.238,.641,.135,.076),ellipse(x,y,.405,.718,.160,.064));
+     // Right-hand billowing clouds and the smaller curled wisp above the observatory.
+     const right=Math.max(ellipse(x,y,.968,.10,.098,.20),ellipse(x,y,.895,.217,.133,.100),
+       ellipse(x,y,.975,.440,.086,.126),ellipse(x,y,.912,.545,.106,.078),
+       ellipse(x,y,.742,.656,.138,.063));
+     // Only the exposed lake, with softly fading edges before the shoreline.
+     const lake=Math.max(ellipse(x,y,.393,.924,.245,.068),ellipse(x,y,.342,.956,.137,.043))*
+       smooth(.866,.897,y)*(1-smooth(.978,1.0,y));
+     // Foreground pine crowns. Their trunks and the observatory remain anchored.
+     const trees=Math.max(tree(x,y,.038,.519,.978,.058),tree(x,y,.096,.706,.994,.034),
+       tree(x,y,.137,.833,1.0,.022),tree(x,y,.162,.841,1.0,.026),
+       tree(x,y,.986,.432,.969,.056),tree(x,y,.947,.566,.936,.037),
+       tree(x,y,.765,.705,.876,.026),tree(x,y,.802,.726,.872,.019),
+       tree(x,y,.582,.895,1.0,.02),tree(x,y,.645,.883,1.0,.025));
+     // Feather the natural-motion envelopes away from the fixed observatory.
+     const fixedArchitecture=smooth(.783,.811,x)*(1-smooth(.947,.974,x))*
+       smooth(.565,.592,y)*(1-smooth(.792,.831,y));
+     const motion=1-fixedArchitecture,k=(j*w+i)*4;
+     data[k]=Math.round(255*left*motion);data[k+1]=Math.round(255*right*motion);
+     data[k+2]=Math.round(255*lake*motion);data[k+3]=Math.round(255*trees*motion);
+   }
+   return {w,h,data};
+ }
+ const vs=`
+ attribute vec2 aPosition;
+ varying vec2 vUV;
+ void main(){
+   vUV=vec2((aPosition.x+1.0)*0.5,(1.0-aPosition.y)*0.5);
+   gl_Position=vec4(aPosition,0.0,1.0);
+ }`;
+ const fs=`
+ #ifdef GL_FRAGMENT_PRECISION_HIGH
+ precision highp float;
+ #else
+ precision mediump float;
+ #endif
+ uniform sampler2D uImage;
+ uniform sampler2D uRegions;
+ uniform vec4 uCover;
+ uniform float uTime;
+ varying vec2 vUV;
+ void main(){
+   vec2 p=vUV*uCover.xy+uCover.zw;
+   vec4 m=texture2D(uRegions,p);
+   float t=uTime;
+   // A few pixels of flowing motion, not a translation of the entire picture.
+   vec2 cloudL=vec2(.0050*sin(t*.145+p.y*8.0)+.0013*sin(t*.215+p.x*16.0),
+                         .00165*sin(t*.172+p.x*10.0));
+   vec2 cloudR=vec2(.0054*sin(t*.119+p.y*7.0+1.7)+.0013*sin(t*.201+p.x*15.0),
+                         .0019*sin(t*.156+p.x*9.0+2.0));
+   vec2 water=vec2(.00225*sin(p.y*325.0+t*1.07+p.x*22.0)+.0007*sin(p.y*540.0-t*.85),
+                         .00065*sin(p.x*49.0+p.y*180.0-t*.8));
+   float wind=.00245*sin(t*.78+p.x*18.0)+.00085*sin(t*1.31+p.x*32.0);
+   vec2 trees=vec2(wind,.00018*sin(t*.78+p.x*18.0));
+   // The treetops take precedence over cloud drift where their silhouettes meet.
+   vec2 shift=(cloudL*m.r+cloudR*m.g)*(1.0-m.a)+water*m.b+trees*m.a;
+   vec3 pixel=texture2D(uImage,clamp(p+shift,0.0,1.0)).rgb;
+   // A very small brightness ripple creates movement in the existing painted reflections.
+   pixel*=1.0+m.b*.016*sin(p.y*330.0+t*1.3+p.x*18.0);
+   gl_FragColor=vec4(pixel,1.0);
+ }`;
+ function init(){
+   if(reduced.matches){return}
+   let gl;
+   try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});}catch{}
+   if(!gl)return;
+   try{
+    const shader=(kind,code)=>{
+      const sh=gl.createShader(kind);gl.shaderSource(sh,code);gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    };
+    const program=gl.createProgram(),vertex=shader(gl.VERTEX_SHADER,vs),fragment=shader(gl.FRAGMENT_SHADER,fs);
+    gl.attachShader(program,vertex);gl.attachShader(program,fragment);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);
+    const mesh=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mesh);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const pos=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+    const setTexture=(unit,upload)=>{
+      gl.activeTexture(gl.TEXTURE0+unit);const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      upload();return tex;
+    };
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+    setTexture(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img));
+    const mask=motionMask();
+    setTexture(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,mask.w,mask.h,0,gl.RGBA,gl.UNSIGNED_BYTE,mask.data));
+    gl.uniform1i(gl.getUniformLocation(program,'uImage'),0);gl.uniform1i(gl.getUniformLocation(program,'uRegions'),1);
+    const cover=gl.getUniformLocation(program,'uCover'),time=gl.getUniformLocation(program,'uTime');
+    let elapsed=0,last=0,raf=0,running=false,failed=false;
+    function size(){
+      const w=sky.clientWidth,h=sky.clientHeight;if(!w||!h)return;
+      // Bound GPU work and match the existing cover/background-position on desktops and phones.
+      const pixelRatio=Math.min(devicePixelRatio||1,1.2,Math.sqrt(1800000/(w*h)));
+      canvas.width=Math.max(1,Math.round(w*pixelRatio));canvas.height=Math.max(1,Math.round(h*pixelRatio));
+      gl.viewport(0,0,canvas.width,canvas.height);
+      const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),rw=img.naturalWidth*scale,rh=img.naturalHeight*scale;
+      const x=(w-rw)*(matchMedia('(max-width:680px)').matches?.67:.5),y=h-rh;
+      gl.uniform4f(cover,w/rw,h/rh,-x/rw,-y/rh);
+      gl.uniform1f(time,elapsed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    }
+    function step(now){
+      if(!running)return;
+      if(!last)last=now;
+      const dt=now-last;
+      if(dt>=40){
+       elapsed+=Math.min(dt,100)/1000;last=now;
+       gl.uniform1f(time,elapsed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      }
+      raf=requestAnimationFrame(step);
+    }
+    stop=()=>{running=false;cancelAnimationFrame(raf);raf=0;last=0;sky.classList.remove('landscape-active')};
+    resume=()=>{
+      if(failed||running||reduced.matches||document.hidden||gl.isContextLost())return;
+      size();sky.classList.add('landscape-active');running=true;last=0;raf=requestAnimationFrame(step);
+    };
+    addEventListener('resize',()=>{if(running)size()},{passive:true});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resume()});
+    canvas.addEventListener('webglcontextlost',()=>{failed=true;stop()});
+    resume();
+   }catch{sky.classList.remove('landscape-active')}
+ }
+ let initialized=false,ready=false;
+ const onPreference=()=>{if(reduced.matches){stop()}else if(ready){if(!initialized){initialized=true;init()}else resume()}};
+ if(reduced.addEventListener)reduced.addEventListener('change',onPreference);else reduced.addListener(onPreference);
+ img.onload=()=>{ready=true;onPreference()};img.src=source[1];
 })();
 </script>
 </body></html>
