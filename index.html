@@ -572,8 +572,50 @@ body:not(.night) #experience:before{opacity:.9}
 @media(max-width:680px){.volume-toggle{width:22px}.sound-buttons .sound-toggle{width:35px}.volume-popover{right:-10px}.volume-panel{padding:13px}}
 @media(max-width:400px){.site-header .nav-inner{gap:6px}.header-controls{gap:5px;padding-left:5px}}
 
+
+/* A single screen-spanning colour wash: no independent section edges. */
+#sky::after{background:var(--scene-wash,transparent);opacity:1;z-index:1}
+section:before{content:none!important}
+section>.wave{
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 82%,transparent 100%);
+ -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 82%,transparent 100%);
+}
+footer{background:transparent}
+#sky .ambient-effects{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;opacity:var(--ambient-strength,.82);transition:opacity .65s ease}
+.ambient-haze{position:absolute;inset:-14% -12%;background:
+ radial-gradient(ellipse at 7% 22%,#b6e4da2d 0%,transparent 27%),
+ radial-gradient(ellipse at 94% 28%,#a5dbca21 0%,transparent 27%),
+ radial-gradient(ellipse at 47% 86%,#9de3be13 0%,transparent 26%);
+ filter:blur(13px);animation:haze-drift 38s ease-in-out infinite alternate}
+@keyframes haze-drift{from{transform:translate3d(-2%,-.8%,0) scale(1)}to{transform:translate3d(2.5%,1%,0) scale(1.04)}}
+.ambient-meteor{position:absolute;top:14%;left:75%;width:86px;height:1px;border-radius:50%;transform-origin:100% 50%;background:linear-gradient(90deg,transparent,#d2f4de99 75%,#fff8d9);opacity:0;animation:meteor-flight 23s linear infinite;filter:drop-shadow(0 0 3px #d3f4dc)}
+.ambient-meteor:after{content:"";position:absolute;right:0;top:-1px;width:3px;height:3px;border-radius:50%;background:#f3ffe9;box-shadow:0 0 5px #d1ffec}
+.ambient-meteor.second{top:25%;left:40%;width:55px;animation-duration:31s;animation-delay:-13s}
+@keyframes meteor-flight{0%,70%{opacity:0;transform:translate3d(0,0,0) rotate(152deg)}72%{opacity:.62}77%{opacity:0;transform:translate3d(-185px,100px,0) rotate(152deg)}100%{opacity:0;transform:translate3d(-185px,100px,0) rotate(152deg)}}
+.ambient-water{position:absolute;left:24%;right:29%;bottom:4%;height:16%;opacity:.3;background:repeating-linear-gradient(178deg,transparent 0 12px,#bff7df33 13px,transparent 14px 25px);mask-image:radial-gradient(ellipse,#000 0%,transparent 68%);-webkit-mask-image:radial-gradient(ellipse,#000 0%,transparent 68%);animation:water-glimmer 12s ease-in-out infinite alternate;transform-origin:center}
+@keyframes water-glimmer{0%{transform:translate3d(-10px,0,0) scaleX(.92);opacity:.12}100%{transform:translate3d(14px,4px,0) scaleX(1.05);opacity:.34}}
+/* The experience section has a soft topographic pattern inspired by terrain mapping. */
+#experience .experience-landscape{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+.experience-landscape:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at 84% 72%,#347a9940 0%,transparent 52%),
+ radial-gradient(ellipse at 7% 24%,#8fe2d338 0%,transparent 47%);
+ opacity:.85}
+.experience-landscape:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 105% 69%,transparent 0 20px,currentColor 21px,transparent 22px 32px),repeating-radial-gradient(ellipse at -12% 32%,transparent 0 26px,currentColor 27px,transparent 28px 43px);color:var(--accent);opacity:.14;mask-image:linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000);-webkit-mask-image:linear-gradient(90deg,#000,transparent 35%,transparent 65%,#000)}
+#experience>.wave{opacity:.82}
+.wave .ambient-tracer{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:.23 100;stroke-dashoffset:100;opacity:.48;animation:trace-line 29s linear infinite;filter:drop-shadow(0 0 3px currentColor)}
+@keyframes trace-line{0%{stroke-dashoffset:100;opacity:0}8%{opacity:.52}90%{opacity:.52}100%{stroke-dashoffset:0;opacity:0}}
+.catalog-more{display:flex;justify-content:center;margin:22px 0 0}
+.catalog-more-button{border:1px solid var(--accent);background:var(--tile);color:var(--accent);font:700 13px/1.3 DM,Arial,sans-serif;padding:11px 19px;border-radius:30px;display:inline-flex;gap:10px;align-items:center;justify-content:center}
+.catalog-more-button::after{content:"↓";font-size:14px;line-height:1}
+.catalog-more-button[aria-expanded="true"]::after{content:"↑"}
+.catalog-more-button:hover{box-shadow:0 5px 18px #102f4020;transform:translateY(-2px)}
+.catalog-more-button[hidden]{display:none!important}
+.catalog-more:has(button[hidden]){display:none}
+.catalog-more-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:680px){.ambient-meteor{width:46px}.ambient-water{left:15%;right:16%}.experience-landscape:after{opacity:.1}}
+@media(prefers-reduced-motion:reduce){#sky .ambient-effects,.wave .ambient-tracer{display:none!important}}
 </style></head>
-<body><div id="sky" aria-hidden="true"></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
+<body><div id="sky" aria-hidden="true"><div class="ambient-effects"><div class="ambient-haze"></div><div class="ambient-meteor"></div><div class="ambient-meteor second"></div><div class="ambient-water"></div></div></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
 <main><div id="home"><div class="intro">
 <div class="rule"><svg viewBox="-160 -160 320 320" aria-hidden="true" fill="none" stroke="currentColor" width="62" stroke-width="3"><circle r="92"/><circle r="111"/><circle r="116"/><circle r="142"/><path transform="rotate(0)" d="M0 -116V-134"/><path transform="rotate(5)" d="M0 -116V-123"/><path transform="rotate(10)" d="M0 -116V-123"/><path transform="rotate(15)" d="M0 -116V-134"/><path transform="rotate(20)" d="M0 -116V-123"/><path transform="rotate(25)" d="M0 -116V-123"/><path transform="rotate(30)" d="M0 -116V-134"/><path transform="rotate(35)" d="M0 -116V-123"/><path transform="rotate(40)" d="M0 -116V-123"/><path transform="rotate(45)" d="M0 -116V-134"/><path transform="rotate(50)" d="M0 -116V-123"/><path transform="rotate(55)" d="M0 -116V-123"/><path transform="rotate(60)" d="M0 -116V-134"/><path transform="rotate(65)" d="M0 -116V-123"/><path transform="rotate(70)" d="M0 -116V-123"/><path transform="rotate(75)" d="M0 -116V-134"/><path transform="rotate(80)" d="M0 -116V-123"/><path transform="rotate(85)" d="M0 -116V-123"/><path transform="rotate(90)" d="M0 -116V-134"/><path transform="rotate(95)" d="M0 -116V-123"/><path transform="rotate(100)" d="M0 -116V-123"/><path transform="rotate(105)" d="M0 -116V-134"/><path transform="rotate(110)" d="M0 -116V-123"/><path transform="rotate(115)" d="M0 -116V-123"/><path transform="rotate(120)" d="M0 -116V-134"/><path transform="rotate(125)" d="M0 -116V-123"/><path transform="rotate(130)" d="M0 -116V-123"/><path transform="rotate(135)" d="M0 -116V-134"/><path transform="rotate(140)" d="M0 -116V-123"/><path transform="rotate(145)" d="M0 -116V-123"/><path transform="rotate(150)" d="M0 -116V-134"/><path transform="rotate(155)" d="M0 -116V-123"/><path transform="rotate(160)" d="M0 -116V-123"/><path transform="rotate(165)" d="M0 -116V-134"/><path transform="rotate(170)" d="M0 -116V-123"/><path transform="rotate(175)" d="M0 -116V-123"/><path transform="rotate(180)" d="M0 -116V-134"/><path transform="rotate(185)" d="M0 -116V-123"/><path transform="rotate(190)" d="M0 -116V-123"/><path transform="rotate(195)" d="M0 -116V-134"/><path transform="rotate(200)" d="M0 -116V-123"/><path transform="rotate(205)" d="M0 -116V-123"/><path transform="rotate(210)" d="M0 -116V-134"/><path transform="rotate(215)" d="M0 -116V-123"/><path transform="rotate(220)" d="M0 -116V-123"/><path transform="rotate(225)" d="M0 -116V-134"/><path transform="rotate(230)" d="M0 -116V-123"/><path transform="rotate(235)" d="M0 -116V-123"/><path transform="rotate(240)" d="M0 -116V-134"/><path transform="rotate(245)" d="M0 -116V-123"/><path transform="rotate(250)" d="M0 -116V-123"/><path transform="rotate(255)" d="M0 -116V-134"/><path transform="rotate(260)" d="M0 -116V-123"/><path transform="rotate(265)" d="M0 -116V-123"/><path transform="rotate(270)" d="M0 -116V-134"/><path transform="rotate(275)" d="M0 -116V-123"/><path transform="rotate(280)" d="M0 -116V-123"/><path transform="rotate(285)" d="M0 -116V-134"/><path transform="rotate(290)" d="M0 -116V-123"/><path transform="rotate(295)" d="M0 -116V-123"/><path transform="rotate(300)" d="M0 -116V-134"/><path transform="rotate(305)" d="M0 -116V-123"/><path transform="rotate(310)" d="M0 -116V-123"/><path transform="rotate(315)" d="M0 -116V-134"/><path transform="rotate(320)" d="M0 -116V-123"/><path transform="rotate(325)" d="M0 -116V-123"/><path transform="rotate(330)" d="M0 -116V-134"/><path transform="rotate(335)" d="M0 -116V-123"/><path transform="rotate(340)" d="M0 -116V-123"/><path transform="rotate(345)" d="M0 -116V-134"/><path transform="rotate(350)" d="M0 -116V-123"/><path transform="rotate(355)" d="M0 -116V-123"/><g transform="rotate(0)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(45)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(90)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(135)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(180)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(225)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(270)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(315)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><circle r="14" fill="#f1c774"/></svg></div>
 <div class="eyebrow">Engineering Physics | Tecnológico de Monterrey</div>
@@ -664,6 +706,7 @@ body:not(.night) #experience:before{opacity:.9}
       <button type="button" class="project-open" data-project="busch" aria-haspopup="dialog" aria-controls="project-busch" aria-label="View project: Busch Vacuum Solutions">View project <span aria-hidden="true">↗</span></button>
     </article>
       </div>
+      <div class="catalog-more"><button type="button" class="catalog-more-button" id="project-more" aria-controls="project-grid" aria-expanded="false" hidden>View more projects</button></div>
 <dialog class="project-dialog" id="project-vitro" aria-labelledby="case-title-vitro">
       <div class="case-top"><div class="case-org"><span aria-hidden="true">✦</span> Vitro</div><button type="button" class="case-close" aria-label="Close project" autofocus>×</button></div>
       <div class="case-content">
@@ -745,6 +788,8 @@ body:not(.night) #experience:before{opacity:.9}
     </div>
   </section>
   <section id="experience">
+    <div class="experience-landscape" aria-hidden="true"></div>
+    <svg class="wave" aria-hidden="true" viewBox="0 0 1400 720" preserveAspectRatio="none"><g ><path transform="translate(0 0)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(44 29)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(88 58)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(132 87)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(176 116)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(0 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(9 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(18 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(27 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(36 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(45 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(54 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(63 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(72 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(81 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(90 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(99 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(108 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(117 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(126 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(135 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(144 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(153 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/></g></svg>
     <div class="wrap">
       <div class="section-heading"><div><div class="heading-rule">Experience &amp; community</div><h2>Beyond the <em>classroom.</em></h2></div><p>Student-led initiatives and community work.</p></div>
       <div class="experience-leadership">
@@ -798,6 +843,7 @@ body:not(.night) #experience:before{opacity:.9}
           <article class="cred"><span class="cred-symbol" aria-hidden="true">◎</span><span class="cred-meta">Scholarships</span><div class="cred-details"><b>Fundación Banco General Scholarship</b><small>Panama</small></div></article>
           <article class="cred"><span class="cred-symbol" aria-hidden="true">✦</span><span class="cred-meta">Competitions &amp; activities</span><div class="cred-details"><b>Science Olympiads &amp; iGEM</b><small>Science and mathematical modeling activities</small></div></article>
         </div>
+        <div class="catalog-more"><button type="button" class="catalog-more-button" id="credential-more" aria-controls="credentialList" aria-expanded="false" hidden>View more credentials</button></div>
       </div>
     </div>
   </section>
@@ -854,19 +900,32 @@ const tau=Math.PI*2;
 
 const links=[...document.querySelectorAll('nav a')],mode=document.querySelector('.mode');
 const sky=document.querySelector('#sky'), stops=links.map(a=>document.querySelector(a.hash));
-const colors=[[5,28,33,0],[6,65,62,1],[10,26,61,1],[93,43,30,1],[24,53,71,1],[51,15,48,1],[86,57,16,1],[4,43,46,1]];
+// A single gradient is mapped to the viewport from the actual section boundaries.
+const dayPalette=[[5,28,33,0],[220,249,244,.87],[11,29,49,.77],[255,232,213,.87],[210,233,246,.79],[39,22,48,.78],[255,242,204,.86],[4,35,40,.79]];
+const nightPalette=[[5,28,33,0],[9,39,40,.61],[9,24,44,.74],[50,29,28,.75],[16,39,51,.65],[36,20,43,.78],[56,43,22,.72],[4,35,40,.79]];
 function blend(){
- const h=innerHeight;
- let tone=colors[0];
- for(let i=1;i<stops.length;i++){
-   const y=stops[i].getBoundingClientRect().top;
-   if(y>=h)break;
-   const t=Math.min(1,(h-y)/(.94*h)), mix=t*t*(3-2*t);
-   tone=tone.map((v,j)=>v+(colors[i][j]-v)*mix);
+ const h=sky.clientHeight||innerHeight, palette=document.body.classList.contains('night')?nightPalette:dayPalette;
+ const boundaries=stops.map(el=>el.getBoundingClientRect().top), gradient=[];
+ const color=c=>'rgba('+c.slice(0,3).map(Math.round).join(',')+','+c[3].toFixed(3)+')';
+ const maxFade=Math.min(240,Math.max(135,h*.26));
+ for(let i=1;i<boundaries.length;i++){
+   const b=boundaries[i], fade=Math.min(maxFade,(b-boundaries[i-1])*.46,i<boundaries.length-1?(boundaries[i+1]-b)*.46:maxFade);
+   for(let j=0;j<=8;j++){
+     const t=j/8,u=t*t*(3-2*t),c=palette[i-1].map((v,k)=>v+(palette[i][k]-v)*u);
+     gradient.push(color(c)+' '+(b-fade+2*fade*t).toFixed(1)+'px');
+   }
  }
- sky.style.setProperty('--hue',tone.slice(0,3).map(Math.round).join(','));
- sky.style.setProperty('--veil',tone[3].toFixed(4));
+ sky.style.setProperty('--scene-wash','linear-gradient(to bottom,'+gradient.join(',')+')');
+ const at=boundaries.reduce((index,y,i)=>y<h*.55?i:index,0);
+ sky.style.setProperty('--ambient-strength',String(at===0?.95:document.body.classList.contains('night')?.48:[1,.29,.52,.23,.36,.45,.23,.48][at]));
 }
+// Decorate one existing line in each section with a slowly moving point.
+document.querySelectorAll('section>.wave').forEach((wave,i)=>{
+ const paths=[...wave.querySelectorAll('path[stroke="currentColor"]')];
+ const line=paths[Math.floor(paths.length*.6)];if(!line)return;
+ const dot=line.cloneNode(false);dot.removeAttribute('opacity');dot.setAttribute('class','ambient-tracer');dot.setAttribute('pathLength','100');
+ dot.style.animationDelay=(-i*4)+'s';line.parentNode.append(dot);
+});
 function active(){
  blend();
  let current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.4).pop()||links[0];
@@ -874,7 +933,7 @@ function active(){
  links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  document.querySelector('nav').style.setProperty('--glow',['#99ffda','#8effea','#97ccff','#ffac80','#b0dcff','#ff93a7','#ffd783','#95ffdf'][links.indexOf(current)])
 }
-mode.onclick=()=>{let night=document.body.classList.toggle('night');mode.textContent=night?'☀':'☾';mode.setAttribute('aria-pressed',night)};
+mode.onclick=()=>{let night=document.body.classList.toggle('night');mode.textContent=night?'☀':'☾';mode.setAttribute('aria-pressed',night);active()};
 for(let [x,y] of [[12,31],[77,22],[86,49],[22,65],[29,19],[72,72],[8,56],[90,15]]){
  let star=document.createElement('span');star.className='spark';star.setAttribute('aria-hidden','true');star.textContent='✦';star.style.cssText='left:'+x+'%;top:'+y+'%;animation-delay:-'+x%7+'s';document.querySelector('#home').append(star)
 }
@@ -913,14 +972,18 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
     {title:'Fundación Banco General Scholarship',issuer:'Fundación Banco General',category:'Scholarships',date:'',description:'Panama',symbol:'◎'},
     {title:'Science Olympiads & iGEM',issuer:'',category:'Competitions & activities',date:'',description:'Science and mathematical modeling activities',symbol:'✦'}
   ];
-  let records=fallback;
+  const more=document.getElementById('credential-more'),pageSize=6;
+  let records=fallback,expanded=false;
   function render(){
     const term=search.value.trim().toLowerCase(), category=filters.value;
     const matches=records.filter(item=>(!category||item.category===category)&&
       [item.title,item.issuer,item.category,item.date,item.description].some(v=>String(v||'').toLowerCase().includes(term)));
     list.replaceChildren();
-    summary.textContent=matches.length+' of '+records.length+' entries';
-    matches.forEach(item=>{
+    const visible=expanded?matches:matches.slice(0,pageSize);
+    summary.textContent='Showing '+visible.length+' of '+matches.length+' entries'+(matches.length!==records.length?' ('+records.length+' total)':'');
+    more.hidden=matches.length<=pageSize;more.setAttribute('aria-expanded',String(expanded));
+    more.textContent=expanded?'Show fewer credentials':'View more credentials ('+(matches.length-pageSize)+')';
+    visible.forEach(item=>{
       const card=node('article','cred');
       const symbol=node('span','cred-symbol',item.symbol||'✧');symbol.setAttribute('aria-hidden','true');
       card.append(symbol,node('span','cred-meta',item.category||'Other'));
@@ -939,7 +1002,9 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
     if(data && Array.isArray(data.credentials))records=data.credentials.filter(o=>o&&typeof o.title==='string'&&o.title.trim());
     [...new Set(records.map(x=>x.category).filter(Boolean))].sort().forEach(c=>filters.append(node('option','',c)));
     tools.hidden=false;tools.style.display='flex';summary.hidden=false;
-    filters.addEventListener('change',render);search.addEventListener('input',render);render();
+    const reset=()=>{expanded=false;render()};
+    filters.addEventListener('change',reset);search.addEventListener('input',reset);
+    more.addEventListener('click',()=>{expanded=!expanded;render();if(!expanded)list.scrollIntoView({block:'nearest',behavior:'instant'})});render();
     if(data && data.cv){
       const en=link('View CV (English)',data.cv.english),es=link('CV in Spanish',data.cv.spanish);
       if(en)cv.append(en);if(es)cv.append(es);if(cv.childElementCount)cv.hidden=false;
@@ -1167,16 +1232,20 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
   content.append(append(create('div','case-tooling'),create('h3','','Methods & tools'),tags(p.tools)));
   return append(d,top,content);
  }
+ const more=document.getElementById('project-more'),pageSize=6;let expanded=false;
  const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  function filter(){
-  const q=norm(search.value),category=area.value,cards=[...grid.querySelectorAll('.project')],shown=[];
+  const q=norm(search.value),category=area.value,cards=[...grid.querySelectorAll('.project')],matches=[];
   cards.forEach(c=>{
    const d=document.getElementById(c.querySelector('.project-open').getAttribute('aria-controls'));
    const match=(!category||category===c.dataset.category)&&(!q||norm(c.textContent+' '+(d?.textContent||'')).includes(q));
-   c.hidden=!match;c.classList.remove('is-last-visible');c.removeAttribute('data-odd');c.removeAttribute('data-span');
-   if(match)shown.push(c);
+   c.hidden=true;c.classList.remove('is-last-visible');c.removeAttribute('data-odd');c.removeAttribute('data-span');
+   if(match)matches.push(c);
   });
-  const n=shown.length;
+  const shown=expanded?matches:matches.slice(0,pageSize),n=shown.length;
+  shown.forEach(c=>c.hidden=false);
+  more.hidden=matches.length<=pageSize;more.setAttribute('aria-expanded',String(expanded));
+  more.textContent=expanded?'Show fewer projects':'View more projects ('+(matches.length-pageSize)+')';
   shown.forEach((c,i)=>{
    let span=2;
    if(n===1)span=6;else if(n%3===2&&i>=n-2)span=3;else if(n%3===1&&i>=n-4)span=3;
@@ -1185,7 +1254,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
   });
   let empty=grid.querySelector('.project-empty');
   if(!empty){empty=create('p','project-empty','No projects match your search.');grid.append(empty)}
-  empty.hidden=n>0;count.textContent=n+' of '+cards.length+' projects';
+  empty.hidden=n>0;count.textContent='Showing '+n+' of '+matches.length+' projects'+(matches.length!==cards.length?' ('+cards.length+' total)':'');
  }
  function options(){
   const previous=area.value;
@@ -1225,7 +1294,10 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
    return rows;
   }catch(err){console.warn(filename+': using embedded fallback.');return null}
  }
- area.addEventListener('change',filter);search.addEventListener('input',filter);
+ const reset=()=>{expanded=false;filter()};
+ area.addEventListener('change',reset);search.addEventListener('input',reset);
+ more.addEventListener('click',()=>{expanded=!expanded;filter();if(!expanded)grid.scrollIntoView({block:'nearest',behavior:'instant'})});
+ projectSection.addEventListener('reveal-projects',()=>{expanded=true;filter()});
  options();
  readCatalog('projects.json','projects',validProject).then(rows=>{if(rows)installProjects(rows)});
  readCatalog('research.json','research',validResearch).then(rows=>{if(rows)installResearch(rows)});
@@ -1247,6 +1319,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
   if(card.hidden){
    const filter=document.getElementById('project-filter'),search=document.getElementById('project-search');
    filter.value='';search.value='';filter.dispatchEvent(new Event('change'));
+   if(card.hidden)document.getElementById('projects').dispatchEvent(new Event('reveal-projects'));
   }
   const open=card.querySelector('.project-open');
   if(open&&!card.hidden){e.preventDefault();open.click()}
