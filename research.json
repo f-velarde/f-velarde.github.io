@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "research": [
+    {
+      "id": "stellar-spectroscopy",
+      "chart": "spectra",
+      "status": "Research proposal",
+      "title": "Stellar spectroscopy",
+      "question": "How do optical and infrared surveys describe the same star?",
+      "scope": "Compare matched public spectra from optical and near-infrared surveys, with attention to the information carried by different wavelength ranges.",
+      "approach": [
+        "Identify a small sample of stars with spectra in both wavelength ranges.",
+        "Read calibrated spectra, normalize continua and inspect signal quality.",
+        "Compare selected spectral features while accounting for resolution, wavelength coverage and uncertainties."
+      ],
+      "output": "A reproducible notebook, a matched sample table and annotated comparison plots.",
+      "sources": [
+        {
+          "label": "SDSS — data access (BOSS and APOGEE)",
+          "url": "https://www.sdss.org/dr20/data_access/"
+        }
+      ]
+    },
+    {
+      "id": "comet-spectroscopy",
+      "chart": "comet",
+      "status": "Research proposal",
+      "title": "Comet spectroscopy",
+      "question": "Which molecules can we identify in a comet’s emission spectrum?",
+      "scope": "Explore calibrated spectroscopic observations of comet 67P to investigate candidate molecular bands and how their interpretation depends on the viewing context.",
+      "approach": [
+        "Select a suitable set of calibrated Rosetta VIRTIS spectra from the public archive.",
+        "Check observation geometry, instrument documentation and the wavelength axis.",
+        "Compare candidate absorption or emission features with published band assignments, distinguishing tentative identifications from confirmed detections."
+      ],
+      "output": "A documented data-selection workflow, annotated spectra and an uncertainty-aware discussion of potential features.",
+      "sources": [
+        {
+          "label": "NASA PDS — calibrated Rosetta VIRTIS data",
+          "url": "https://pds.nasa.gov/ds-view/pds/viewDataset.jsp?dsid=RO-C-VIRTIS-3-ESC2-MTP014-V2.0"
+        }
+      ]
+    },
+    {
+      "id": "panama-earth-observation",
+      "chart": "earth",
+      "status": "Research proposal",
+      "title": "Earth observation in Panama",
+      "question": "How do vegetation and surface water in Panama change with the seasons?",
+      "scope": "Explore seasonal vegetation and surface-water patterns in a selected area of Panama using publicly available satellite surface-reflectance products.",
+      "approach": [
+        "Choose a public study area and a consistent observation period.",
+        "Mask cloud and shadow pixels and prepare comparable observations across seasons.",
+        "Calculate appropriate spectral indices, map seasonal variation and assess data coverage and uncertainty."
+      ],
+      "output": "A reproducible notebook, seasonal index maps and a concise interpretation of observed patterns.",
+      "sources": [
+        {
+          "label": "USGS — Landsat Collection 2 surface reflectance",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance"
+        },
+        {
+          "label": "Copernicus — Sentinel-2 data access",
+          "url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+        }
+      ]
+    }
+  ]
+}

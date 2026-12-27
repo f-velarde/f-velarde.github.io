@@ -1,0 +1,512 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "vitro",
+      "organization": "Vitro",
+      "symbol": "✦",
+      "category": "Research & Applied Physics",
+      "metadata": "Academic collaboration · Aug–Dec 2026",
+      "title": "Optical evaluation of laminated glass",
+      "description": "Comparing imaging performance through laminated automotive glass using two independent optical models.",
+      "tags": [
+        "Ray tracing",
+        "Fourier optics",
+        "MTF"
+      ],
+      "headline": "18.7–23.3%",
+      "headline_context": "Simulated tangential MTF loss at 15° (Zemax)",
+      "introduction": "How much does laminated glass degrade the image reaching an automotive camera? Our team compared a ray-tracing optical model with a separate Python wave-optics model, then explored geometric and defect scenarios.",
+      "metrics": [
+        {
+          "value": "0.508",
+          "label": "Minimum preliminary Zemax MTF at Nyquist"
+        },
+        {
+          "value": "3.6–4.2%",
+          "label": "Tangential loss at 0° in Zemax"
+        },
+        {
+          "value": "18.7–23.3%",
+          "label": "Tangential loss at 15° in Zemax"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I worked on preliminary optical configurations in Ansys Zemax OpticStudio and explored how incidence angle, curvature and focal conditions affected the simulated response.",
+      "approach": [
+        "Compare reference and glass-containing systems with Zemax ray tracing.",
+        "Use Python and Fourier optics to calculate MTF and check the diffraction reference.",
+        "Compare wavelength and field-angle effects, including nominal and synthetic-defect scenarios."
+      ],
+      "outcome": "The two methods indicated stronger tangential degradation off axis than on axis. The Python reference agreed with the analytic diffraction calculation to within 0.01%. More realistic geometry and synthetic scratches produced additional degradation; this is simulation evidence, not experimental validation of a production windshield.",
+      "tools": [
+        "Ansys Zemax OpticStudio",
+        "Python",
+        "FFT",
+        "Ray tracing",
+        "MTF / OTF / PSF",
+        "Fourier optics"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/vitro-1.png",
+          "alt": "Tangential MTF loss by wavelength and field angle in Zemax and Python",
+          "width": 1950,
+          "height": 1050,
+          "caption": "Team report, Fig. 2. Relative tangential MTF loss at Nyquist for modeled scenarios; the plotted Python and Zemax values are not interchangeable."
+        }
+      ]
+    },
+    {
+      "id": "smartgrow",
+      "organization": "SmartGrow Ecosystem",
+      "symbol": "⌬",
+      "category": "Research & Applied Physics",
+      "metadata": "Student technical leadership · Apr 2026 · orchard analysis",
+      "title": "Multispectral orchard analysis",
+      "description": "Using satellite imagery to compare vegetation indicators and relative moisture across two avocado orchards.",
+      "tags": [
+        "Remote sensing",
+        "ArcGIS Pro",
+        "ArcPy"
+      ],
+      "headline": "2 orchards · 5 indices",
+      "headline_context": "2023–2026 analysis scope",
+      "introduction": "I compared multispectral observations of two avocado orchards to see how vegetation and moisture indicators changed over time, and to help identify areas worth checking in the field.",
+      "metrics": [
+        {
+          "value": "2",
+          "label": "Orchards compared"
+        },
+        {
+          "value": "5",
+          "label": "Spectral indices"
+        },
+        {
+          "value": "2023–26",
+          "label": "Observation period"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I analyzed the orchards in ArcGIS Pro, used Python/ArcPy in geospatial workflows, and communicated findings through StoryMaps as Director of Remote Sensing.",
+      "approach": [
+        "Prepare and compare satellite imagery across observation dates.",
+        "Evaluate NDVI, NDMI, SAVI, NDRE and GNDVI.",
+        "Interpret vegetation and moisture indicators alongside visual patterns and temporal changes."
+      ],
+      "outcome": "In the 2026 observations, Orchard A showed a lower NDMI range than Orchard B. This was an indication for further review, not direct proof of water stress. Location details have been omitted here.",
+      "tools": [
+        "ArcGIS Pro",
+        "Python / ArcPy",
+        "Multispectral imagery",
+        "NDVI / NDMI / SAVI / NDRE / GNDVI",
+        "StoryMaps"
+      ],
+      "evidence": [
+        {
+          "type": "range",
+          "title": "Moisture-index ranges, 2026",
+          "unit": "NDMI · dimensionless index",
+          "minimum": -0.05,
+          "maximum": 0.35,
+          "ticks": [
+            "−0.05",
+            "0.05",
+            "0.15",
+            "0.25",
+            "0.35"
+          ],
+          "rows": [
+            {
+              "label": "Orchard A",
+              "start": -0.01,
+              "end": 0.1964,
+              "display": "−0.0100 to 0.1964"
+            },
+            {
+              "label": "Orchard B",
+              "start": 0.0484,
+              "end": 0.2685,
+              "display": "0.0484 to 0.2685"
+            }
+          ],
+          "caption": "Replotted from the orchard report (p. 5). Orchard identifiers anonymized. Ranges are observed index values, not measurements of soil moisture."
+        }
+      ]
+    },
+    {
+      "id": "ternium",
+      "organization": "Ternium",
+      "symbol": "◇",
+      "category": "Computational Engineering",
+      "metadata": "Academic collaboration · Aug–Dec 2026",
+      "title": "Thermal modeling of steel annealing",
+      "description": "Linking a heat-diffusion model with statistical prediction and constrained load grouping.",
+      "tags": [
+        "Finite differences",
+        "Heat transfer",
+        "Ridge regression"
+      ],
+      "headline": "41.22 & 39.89 h",
+      "headline_context": "Simulated cold-point time to 675 °C",
+      "introduction": "Our team studied both the physics of coil heating and ways to improve the grouping of industrial annealing loads while respecting operational constraints.",
+      "metrics": [
+        {
+          "value": "41.22 h",
+          "label": "SAE 1006, cold point to 675 °C"
+        },
+        {
+          "value": "39.89 h",
+          "label": "SAE 1010, cold point to 675 °C"
+        },
+        {
+          "value": "2.309 h",
+          "label": "Ridge model test MAE"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I adapted heat-transfer equations from the literature and implemented a preliminary axisymmetric thermal model in Python to compare heating behavior for two steel grades.",
+      "approach": [
+        "Solve the transient 2D axisymmetric heat-diffusion model by finite differences.",
+        "Compare prediction models against held-out historical loads.",
+        "Evaluate constrained grouping scenarios and bootstrap their estimated benefits."
+      ],
+      "outcome": "The final team model estimated reductions of 1.113% (flexible) and 0.392% (conservative) in predicted total load-hours for 85 eligible loads at a 24 h availability window. These are modeled savings, not changes implemented or measured in production.",
+      "tools": [
+        "Python",
+        "Heat transfer",
+        "Finite differences",
+        "Euler method",
+        "Ridge regression",
+        "Constrained optimization",
+        "Bootstrap"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/ternium-1.png",
+          "alt": "Simulated temperature profiles of SAE 1006 and SAE 1010 steel at the 675 degree cold-point threshold",
+          "width": 1146,
+          "height": 1488,
+          "caption": "Final report, Fig. 3. Simulated temperature fields at the specified threshold for the modeled geometry."
+        },
+        {
+          "type": "bar",
+          "title": "Predicted load-hour reduction",
+          "unit": "Relative to modeled baseline (%)",
+          "minimum": 0,
+          "maximum": 1.25,
+          "rows": [
+            {
+              "label": "Flexible grouping",
+              "start": 0,
+              "end": 1.113,
+              "display": "1.113%"
+            },
+            {
+              "label": "Conservative grouping",
+              "start": 0,
+              "end": 0.392,
+              "display": "0.392%"
+            }
+          ],
+          "caption": "Replotted from the final report; 85 eligible loads, 24 h availability. This is a model comparison, not an achieved production saving."
+        }
+      ]
+    },
+    {
+      "id": "johndeere",
+      "organization": "John Deere",
+      "symbol": "⌁",
+      "category": "Computational Engineering",
+      "metadata": "Academic collaboration · May 2026",
+      "title": "Structural and fatigue analysis of a sprayer",
+      "description": "Assessing the response of an agricultural sprayer boom to modeled loads and repeated stress cycles.",
+      "tags": [
+        "FEA",
+        "FFT / Butterworth",
+        "Rainflow"
+      ],
+      "headline": "1.92",
+      "headline_context": "Simulated static factor against yielding",
+      "introduction": "Our team examined the structural behavior of an agricultural sprayer boom using finite-element modeling and signal processing, with a separate fatigue assessment.",
+      "metrics": [
+        {
+          "value": "130.12 MPa",
+          "label": "Modeled maximum stress"
+        },
+        {
+          "value": "250 MPa",
+          "label": "A36 reference yield strength"
+        },
+        {
+          "value": "1.92",
+          "label": "Static factor against yield"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I contributed to finite-element analysis and focused on signal processing and fatigue assessment, including FFT analysis, Butterworth filtering and Rainflow cycle counting.",
+      "approach": [
+        "Model the boom response under the selected loading assumptions.",
+        "Process the stress signal and examine its frequency content.",
+        "Count stress cycles and estimate cumulative damage using Goodman and Miner methods."
+      ],
+      "outcome": "Under the modeled static conditions, the maximum stress was below the assumed yield strength. However, the modeled severe loading block indicated significant fatigue risk. The static factor alone does not establish fatigue life or certify structural safety.",
+      "tools": [
+        "Finite-element analysis",
+        "FFT",
+        "Butterworth filter",
+        "Rainflow",
+        "Goodman correction",
+        "Miner rule"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/johndeere-1.png",
+          "alt": "Rainflow histogram of stress ranges and cycle counts",
+          "width": 1222,
+          "height": 720,
+          "caption": "Team presentation, Rainflow stress-range histogram. Cycle counting is an intermediate step in the fatigue calculation."
+        },
+        {
+          "type": "bar",
+          "title": "Static stress comparison",
+          "unit": "Stress (MPa)",
+          "minimum": 0,
+          "maximum": 250,
+          "rows": [
+            {
+              "label": "Modeled peak",
+              "start": 0,
+              "end": 130.12,
+              "display": "130.12 MPa"
+            },
+            {
+              "label": "Assumed A36 yield",
+              "start": 0,
+              "end": 250,
+              "display": "250 MPa"
+            }
+          ],
+          "caption": "Replotted from the final report. This comparison is for the modeled conditions only; fatigue is evaluated separately."
+        }
+      ]
+    },
+    {
+      "id": "streger",
+      "organization": "Streger, S.A.",
+      "symbol": "☉",
+      "category": "Software & Data Projects",
+      "metadata": "Academic collaboration · Feb–Jun 2026",
+      "title": "Explorador Solar — photovoltaic simulator",
+      "description": "An interactive Python and Streamlit prototype for photovoltaic sizing, climate analysis and preliminary backup.",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Energy modeling"
+      ],
+      "headline": "53,547 kWh/year",
+      "headline_context": "Estimated generation in the example scenario",
+      "introduction": "We built Explorador Solar, an interactive Streamlit tool that lets users explore electricity consumption, photovoltaic system sizing, weather-related generation changes and preliminary backup needs before a detailed engineering study.",
+      "metrics": [
+        {
+          "value": "55",
+          "label": "Panels in the example"
+        },
+        {
+          "value": "53,547 kWh",
+          "label": "Estimated annual solar generation"
+        },
+        {
+          "value": "80.8%",
+          "label": "Estimated energy coverage"
+        },
+        {
+          "value": "115.5 m²",
+          "label": "Panel-only area"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I contributed to building the Python/Streamlit application and its interactive simulation and visualization workflow.",
+      "approach": [
+        "Enter consumption or estimated bill, select a tariff, location and panel type.",
+        "Explore sizing, physical layout, weather and generation against demand.",
+        "Compare tilt and orientation, estimate preliminary backup needs and produce an executive summary."
+      ],
+      "outcome": "The example shown is a simulation for Aguascalientes with 66,249 kWh of annual consumption. It compares monthly and hourly energy, estimates layout requirements, and visualizes the effect of climate. It is a feasibility-exploration prototype, not a measured installation or a detailed design.",
+      "tools": [
+        "Python",
+        "Streamlit",
+        "Photovoltaic modeling",
+        "Interactive charts",
+        "Climate indicators",
+        "3D orientation analysis"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/streger-1.webp",
+          "alt": "Explorador Solar main interface and electricity-cost inputs",
+          "width": 1864,
+          "height": 876,
+          "caption": "Actual app capture · Consumption inputs and tariff selection."
+        },
+        {
+          "type": "image",
+          "src": "assets/projects/streger-2.webp",
+          "alt": "Annual consumption-versus-generation and climate impact charts",
+          "width": 1826,
+          "height": 697,
+          "caption": "Actual app capture · Monthly demand and generation comparison."
+        },
+        {
+          "type": "image",
+          "src": "assets/projects/streger-3.webp",
+          "alt": "3D solar generation surface plotted against orientation and inclination",
+          "width": 1839,
+          "height": 524,
+          "caption": "Actual app capture · Tilt and orientation exploration."
+        }
+      ]
+    },
+    {
+      "id": "transmex",
+      "organization": "TransMex",
+      "symbol": "↔",
+      "category": "Computational Engineering",
+      "metadata": "Academic collaboration · Dec 2026",
+      "title": "Stochastic modeling of empty-mile reduction",
+      "description": "Testing a proposed truck-matching service with a double-ended queue and stochastic simulation.",
+      "tags": [
+        "Markov chains",
+        "Gillespie",
+        "Queueing theory"
+      ],
+      "headline": "3–12%",
+      "headline_context": "Estimated empty-mile reduction in low-probability scenarios",
+      "introduction": "Our team explored whether a matching service could reduce empty truck journeys. We used a stochastic model to evaluate the potential effect of a membership-based matching proposal under uncertain demand.",
+      "metrics": [
+        {
+          "value": "18–29%",
+          "label": "Otherwise-empty trucks matched at assumed p = 0.10"
+        },
+        {
+          "value": "37–56%",
+          "label": "At assumed p = 0.30"
+        },
+        {
+          "value": "51–71%",
+          "label": "At assumed p = 0.50"
+        }
+      ],
+      "contribution_heading": "Team contribution",
+      "contribution": "Our team cleaned and analyzed historical transport data, formulated the matching process and evaluated simulated scenarios. Because demand for the proposed service was unavailable, we treated matching probability as an assumption.",
+      "approach": [
+        "Represent supply and matching arrivals using a double-ended queue and a continuous-time birth–death model.",
+        "Formulate a master equation and simulate events with the Gillespie algorithm.",
+        "Evaluate optimistic and low-probability scenarios without claiming observed adoption."
+      ],
+      "outcome": "With a much lower assumed probability of matching in 24 hours (p = 0.01–0.02), predicted empty-mile reduction was approximately 3–12%. These estimates are scenario-based, not evidence of an implemented service or realized savings.",
+      "tools": [
+        "Continuous-time Markov chain",
+        "Master equation",
+        "Double-ended queue",
+        "Gillespie simulation",
+        "Sensitivity analysis"
+      ],
+      "evidence": [
+        {
+          "type": "range",
+          "title": "Scenario sensitivity to matching probability",
+          "unit": "Share of otherwise-empty trucks matched (%)",
+          "minimum": 0,
+          "maximum": 100,
+          "ticks": [
+            "0%",
+            "25%",
+            "50%",
+            "75%",
+            "100%"
+          ],
+          "rows": [
+            {
+              "label": "p = 0.10",
+              "start": 18,
+              "end": 29,
+              "display": "18–29%"
+            },
+            {
+              "label": "p = 0.30",
+              "start": 37,
+              "end": 56,
+              "display": "37–56%"
+            },
+            {
+              "label": "p = 0.50",
+              "start": 51,
+              "end": 71,
+              "display": "51–71%"
+            }
+          ],
+          "caption": "Replotted from team final report. p is the assumed probability of a truck being matched in 24 hours; these are simulated scenario ranges, not observed matching rates."
+        }
+      ]
+    },
+    {
+      "id": "busch",
+      "organization": "Busch Vacuum Solutions",
+      "symbol": "△",
+      "category": "Computational Engineering",
+      "metadata": "Academic collaboration · May 2026",
+      "title": "Lithium-ion battery safety",
+      "description": "A preliminary pressure-monitoring concept for identifying abnormal battery behavior.",
+      "tags": [
+        "Pressure sensing",
+        "Gas behavior",
+        "Feasibility"
+      ],
+      "headline": "Detection concept",
+      "headline_context": "Academic feasibility assessment",
+      "introduction": "Our team explored whether changes in pressure associated with abnormal gas release could be monitored as part of a conceptual warning system for lithium-ion battery compartments.",
+      "metrics": [
+        {
+          "value": "Pressure",
+          "label": "Monitored physical variable"
+        },
+        {
+          "value": "Feasibility",
+          "label": "Conceptual study"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I contributed to the physical reasoning behind the concept and the preliminary assessment of pressure-based detection.",
+      "approach": [
+        "Review abnormal gas generation and the relationship among pressure, temperature and gas quantity.",
+        "Consider how pressure monitoring might support anomaly detection.",
+        "Evaluate technical feasibility and identify open validation questions."
+      ],
+      "outcome": "The work produced a monitoring concept and preliminary feasibility discussion. No working device, tested detection accuracy or verified safety performance was established. It is not a safety-system specification.",
+      "tools": [
+        "Gas-law modeling",
+        "Pressure monitoring",
+        "Vacuum technology",
+        "Technical feasibility"
+      ],
+      "evidence": [
+        {
+          "type": "flow",
+          "title": "Proposed monitoring principle",
+          "steps": [
+            "Abnormal battery behavior",
+            "Pressure monitoring",
+            "Anomaly signal",
+            "Warning concept"
+          ],
+          "caption": "Conceptual workflow summarized from the team report. No hardware, detection accuracy or alert thresholds validated."
+        }
+      ]
+    }
+  ]
+}
