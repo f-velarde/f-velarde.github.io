@@ -631,8 +631,32 @@ footer{background:transparent}
  #sky .landscape-motion,#sky .landscape-vignette{display:none!important}
  .footer-main .notes summary:hover,.footer-main .notes summary:focus-visible{transform:none!important}
 }
+
+/* Pause out-of-view decoration without changing layout or the painted background. */
+html.motion-managed section:not(.motion-in-view) .ambient-tracer,
+html.motion-managed #home:not(.motion-in-view) .spark,
+html.motion-hidden .ambient-tracer,html.motion-hidden .spark,
+html.motion-hidden #sky .ambient-effects>*{animation-play-state:paused!important}
+.site-header .motion-toggle{
+ display:grid;place-items:center;width:35px;height:35px;flex:none;
+ border:1px solid #d2fff145;border-radius:9px;background:transparent;color:#e4f5ef;
+ padding:0;box-shadow:none;position:relative
+}
+.site-header .motion-toggle:hover{background:#ffffff12}
+.site-header .motion-toggle[aria-pressed="true"]{color:#b8ffe3}
+.site-header .motion-toggle .motion-slash{display:none}
+.site-header .motion-toggle[aria-pressed="false"] .motion-slash{display:block}
+.site-header .motion-toggle[aria-pressed="false"]{color:#c6d2d2}
+.site-header .motion-toggle:disabled{opacity:.55;cursor:default}
+.motion-toggle:focus-visible{outline:2px solid #b8ffe3;outline-offset:3px}
+html.motion-off,html.motion-off *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.motion-off #sky .ambient-effects,html.motion-off #sky .landscape-motion,
+html.motion-off #sky .landscape-vignette,html.motion-off .wave .ambient-tracer{display:none!important}
+html.motion-off :is(article,.btn,.mode,.down,.credential-actions a,.cv-links a,.profile-portrait,.catalog-more-button,.footer-main .notes summary):is(:hover,:focus-visible){transform:none!important}
+@media(min-width:961px) and (max-width:1060px){.site-header nav a{padding-inline:8px}.nav-inner{gap:10px}.header-controls{gap:5px;padding-left:8px}}
+@media(max-width:450px){.site-header .brand-name{display:none}.site-header .motion-toggle{width:30px;height:35px}.site-header .motion-toggle svg{width:17px}.header-controls{gap:5px}.site-header .nav-toggle{margin-left:auto}}
 </style></head>
-<body><div id="sky" aria-hidden="true"><canvas class="landscape-motion"></canvas><div class="landscape-vignette"></div><div class="ambient-effects"><div class="ambient-haze"></div><div class="ambient-meteor"></div><div class="ambient-meteor second"></div><div class="ambient-water"></div></div></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
+<body><div id="sky" aria-hidden="true"><canvas class="landscape-motion"></canvas><div class="landscape-vignette"></div><div class="ambient-effects"><div class="ambient-haze"></div><div class="ambient-meteor"></div><div class="ambient-meteor second"></div><div class="ambient-water"></div></div></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" aria-label="Animations" title="Pause animations"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3.4 0 3.4-6 6.8-6s3.4 6 6.8 6 3.4-6 4.4-6"/><path d="M4 7h4m8 10h4" opacity=".65"/><path class="motion-slash" d="M4 4l16 16" stroke-width="1.9"/></svg></button><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
 <main><div id="home"><div class="intro">
 <div class="rule"><svg viewBox="-160 -160 320 320" aria-hidden="true" fill="none" stroke="currentColor" width="62" stroke-width="3"><circle r="92"/><circle r="111"/><circle r="116"/><circle r="142"/><path transform="rotate(0)" d="M0 -116V-134"/><path transform="rotate(5)" d="M0 -116V-123"/><path transform="rotate(10)" d="M0 -116V-123"/><path transform="rotate(15)" d="M0 -116V-134"/><path transform="rotate(20)" d="M0 -116V-123"/><path transform="rotate(25)" d="M0 -116V-123"/><path transform="rotate(30)" d="M0 -116V-134"/><path transform="rotate(35)" d="M0 -116V-123"/><path transform="rotate(40)" d="M0 -116V-123"/><path transform="rotate(45)" d="M0 -116V-134"/><path transform="rotate(50)" d="M0 -116V-123"/><path transform="rotate(55)" d="M0 -116V-123"/><path transform="rotate(60)" d="M0 -116V-134"/><path transform="rotate(65)" d="M0 -116V-123"/><path transform="rotate(70)" d="M0 -116V-123"/><path transform="rotate(75)" d="M0 -116V-134"/><path transform="rotate(80)" d="M0 -116V-123"/><path transform="rotate(85)" d="M0 -116V-123"/><path transform="rotate(90)" d="M0 -116V-134"/><path transform="rotate(95)" d="M0 -116V-123"/><path transform="rotate(100)" d="M0 -116V-123"/><path transform="rotate(105)" d="M0 -116V-134"/><path transform="rotate(110)" d="M0 -116V-123"/><path transform="rotate(115)" d="M0 -116V-123"/><path transform="rotate(120)" d="M0 -116V-134"/><path transform="rotate(125)" d="M0 -116V-123"/><path transform="rotate(130)" d="M0 -116V-123"/><path transform="rotate(135)" d="M0 -116V-134"/><path transform="rotate(140)" d="M0 -116V-123"/><path transform="rotate(145)" d="M0 -116V-123"/><path transform="rotate(150)" d="M0 -116V-134"/><path transform="rotate(155)" d="M0 -116V-123"/><path transform="rotate(160)" d="M0 -116V-123"/><path transform="rotate(165)" d="M0 -116V-134"/><path transform="rotate(170)" d="M0 -116V-123"/><path transform="rotate(175)" d="M0 -116V-123"/><path transform="rotate(180)" d="M0 -116V-134"/><path transform="rotate(185)" d="M0 -116V-123"/><path transform="rotate(190)" d="M0 -116V-123"/><path transform="rotate(195)" d="M0 -116V-134"/><path transform="rotate(200)" d="M0 -116V-123"/><path transform="rotate(205)" d="M0 -116V-123"/><path transform="rotate(210)" d="M0 -116V-134"/><path transform="rotate(215)" d="M0 -116V-123"/><path transform="rotate(220)" d="M0 -116V-123"/><path transform="rotate(225)" d="M0 -116V-134"/><path transform="rotate(230)" d="M0 -116V-123"/><path transform="rotate(235)" d="M0 -116V-123"/><path transform="rotate(240)" d="M0 -116V-134"/><path transform="rotate(245)" d="M0 -116V-123"/><path transform="rotate(250)" d="M0 -116V-123"/><path transform="rotate(255)" d="M0 -116V-134"/><path transform="rotate(260)" d="M0 -116V-123"/><path transform="rotate(265)" d="M0 -116V-123"/><path transform="rotate(270)" d="M0 -116V-134"/><path transform="rotate(275)" d="M0 -116V-123"/><path transform="rotate(280)" d="M0 -116V-123"/><path transform="rotate(285)" d="M0 -116V-134"/><path transform="rotate(290)" d="M0 -116V-123"/><path transform="rotate(295)" d="M0 -116V-123"/><path transform="rotate(300)" d="M0 -116V-134"/><path transform="rotate(305)" d="M0 -116V-123"/><path transform="rotate(310)" d="M0 -116V-123"/><path transform="rotate(315)" d="M0 -116V-134"/><path transform="rotate(320)" d="M0 -116V-123"/><path transform="rotate(325)" d="M0 -116V-123"/><path transform="rotate(330)" d="M0 -116V-134"/><path transform="rotate(335)" d="M0 -116V-123"/><path transform="rotate(340)" d="M0 -116V-123"/><path transform="rotate(345)" d="M0 -116V-134"/><path transform="rotate(350)" d="M0 -116V-123"/><path transform="rotate(355)" d="M0 -116V-123"/><g transform="rotate(0)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(45)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(90)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(135)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(180)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(225)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(270)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(315)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><circle r="14" fill="#f1c774"/></svg></div>
 <div class="eyebrow">Engineering Physics | Tecnológico de Monterrey</div>
@@ -1350,10 +1374,41 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
 })();
 </script>
 
+
+<script>
+(() => {
+ const root=document.documentElement,button=document.getElementById('motion-toggle');
+ const system=matchMedia('(prefers-reduced-motion: reduce)');
+ const key='fv-motion-enabled';
+ let choice=true;
+ try{const saved=localStorage.getItem(key);if(saved==='false')choice=false}catch{}
+ function apply(){
+  const enabled=choice&&!system.matches;
+  root.classList.toggle('motion-off',!enabled);
+  button.setAttribute('aria-pressed',String(enabled));
+  button.disabled=system.matches;
+  button.title=system.matches?'Animations disabled by your device’s reduced-motion preference':enabled?'Pause animations':'Enable animations';
+  window.dispatchEvent(new Event('portfolio-motion-change'));
+ }
+ button.addEventListener('click',()=>{choice=!choice;try{localStorage.setItem(key,String(choice))}catch{}apply()});
+ if(system.addEventListener)system.addEventListener('change',apply);else system.addListener(apply);
+ root.classList.add('motion-managed');
+ const sections=[document.getElementById('home'),...document.querySelectorAll('main>section')].filter(Boolean);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>entry.target.classList.toggle('motion-in-view',entry.isIntersecting));
+  },{root:null,rootMargin:'0px',threshold:0});
+  sections.forEach(section=>observer.observe(section));
+ }else sections.forEach(section=>section.classList.add('motion-in-view'));
+ const visibility=()=>root.classList.toggle('motion-hidden',document.hidden);
+ document.addEventListener('visibilitychange',visibility);visibility();apply();
+})();
+</script>
 <script>
 (() => {
  const sky=document.getElementById('sky'),canvas=sky.querySelector('.landscape-motion');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const motionDisabled=()=>reduced.matches||document.documentElement.classList.contains('motion-off');
  let stop=()=>{},resume=()=>{};
  const source=getComputedStyle(sky).backgroundImage.match(/url\(["']?(data:image\/webp;base64,[^"')]+)["']?\)/);
  if(!source)return;
@@ -1442,7 +1497,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
    gl_FragColor=vec4(pixel,1.0);
  }`;
  function init(){
-   if(reduced.matches){return}
+   if(motionDisabled()){return}
    let gl;
    try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});}catch{}
    if(!gl)return;
@@ -1471,7 +1526,10 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
     setTexture(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,mask.w,mask.h,0,gl.RGBA,gl.UNSIGNED_BYTE,mask.data));
     gl.uniform1i(gl.getUniformLocation(program,'uImage'),0);gl.uniform1i(gl.getUniformLocation(program,'uRegions'),1);
     const cover=gl.getUniformLocation(program,'uCover'),time=gl.getUniformLocation(program,'uTime');
-    let elapsed=0,last=0,raf=0,running=false,failed=false;
+    const IDLE_INTERVAL=40,SCROLL_INTERVAL=100,SCROLL_GRACE=180;
+    let elapsed=0,last=0,raf=0,running=false,failed=false,lastScroll=-Infinity;
+    addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
+    const intervalAt=now=>now-lastScroll<SCROLL_GRACE?SCROLL_INTERVAL:IDLE_INTERVAL;
     function size(){
       const w=sky.clientWidth,h=sky.clientHeight;if(!w||!h)return;
       // Bound GPU work and match the existing cover/background-position on desktops and phones.
@@ -1487,27 +1545,31 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
       if(!running)return;
       if(!last)last=now;
       const dt=now-last;
-      if(dt>=40){
-       elapsed+=Math.min(dt,100)/1000;last=now;
+      if(dt>=intervalAt(now)){
+       elapsed+=Math.min(dt,250)/1000;last=now;
        gl.uniform1f(time,elapsed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       }
       raf=requestAnimationFrame(step);
     }
     stop=()=>{running=false;cancelAnimationFrame(raf);raf=0;last=0;sky.classList.remove('landscape-active')};
     resume=()=>{
-      if(failed||running||reduced.matches||document.hidden||gl.isContextLost())return;
+      if(failed||running||motionDisabled()||document.hidden||gl.isContextLost())return;
       size();sky.classList.add('landscape-active');running=true;last=0;raf=requestAnimationFrame(step);
     };
     addEventListener('resize',()=>{if(running)size()},{passive:true});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resume()});
     canvas.addEventListener('webglcontextlost',()=>{failed=true;stop()});
     resume();
    }catch{sky.classList.remove('landscape-active')}
  }
- let initialized=false,ready=false;
- const onPreference=()=>{if(reduced.matches){stop()}else if(ready){if(!initialized){initialized=true;init()}else resume()}};
- if(reduced.addEventListener)reduced.addEventListener('change',onPreference);else reduced.addListener(onPreference);
- img.onload=()=>{ready=true;onPreference()};img.src=source[1];
+ let initialized=false,ready=false,loading=false;
+ const onPreference=()=>{
+  if(motionDisabled()||document.hidden){stop();return}
+  if(ready){if(!initialized){initialized=true;init()}else resume()}
+  else if(!loading){loading=true;img.src=source[1]}
+ };
+ window.addEventListener('portfolio-motion-change',onPreference);
+ document.addEventListener('visibilitychange',onPreference);
+ img.onload=()=>{ready=true;onPreference()};onPreference();
 })();
 </script>
 </body></html>
