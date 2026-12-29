@@ -576,8 +576,8 @@ body:not(.night) #experience:before{opacity:.9}
 @media(max-width:400px){.site-header .nav-inner{gap:6px}.header-controls{gap:5px;padding-left:5px}}
 
 
-/* A single screen-spanning colour wash: no independent section edges. */
-#sky::after{background:var(--scene-wash,transparent);opacity:1;z-index:1}
+/* Masks for decorative section artwork. */
+
 section:before{content:none!important}
 section>.wave{
  mask-image:linear-gradient(to bottom,transparent 0%,#000 15%,#000 82%,transparent 100%);
@@ -665,6 +665,55 @@ html.motion-off :is(article,.btn,.mode,.down,.credential-actions a,.cv-links a,.
 @media(max-width:570px){.site-header .brand-name{display:none}}
 @media(max-width:400px){.site-header .nav-toggle{font-size:0;gap:0;padding:0 8px}.nav-toggle span{font-size:16px}.site-header .nav-inner{padding-inline:5px}.site-header .header-controls{gap:3px}}
 html:lang(es) h2{overflow-wrap:break-word;text-wrap:balance}
+</style><style>
+.sound-buttons{position:relative;isolation:isolate;border-radius:9px}
+.sound-buttons::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(108deg,#71ecc538,#55cfa61c 62%,#64d7b309);opacity:0;transition:opacity .5s ease}
+.sound-buttons:has(.sound-toggle[aria-pressed="true"])::before{opacity:1}
+.sound-buttons :is(.sound-toggle,.volume-toggle){transition:color .4s,border-color .45s,background-color .4s}
+.sound-buttons .sound-toggle[aria-pressed=true]{background:transparent;color:#c5f6e4}
+.sound-buttons .sound-toggle[aria-pressed=true]+.volume-toggle{border-color:#90edc77d;color:#c5f6e4}
+.sound-buttons .sound-toggle:is([aria-pressed=true],[aria-pressed=false]) :is(.sound-waves,.sound-muted){display:inline;transition:opacity .35s ease}
+.sound-toggle[aria-pressed=true] .sound-muted,.sound-toggle[aria-pressed=false] .sound-waves{opacity:0}
+@media(min-width:681px){.sound-buttons .sound-toggle{width:105px;justify-content:center}}
+#skills .wrap{display:block}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:clamp(18px,3vw,46px)}
+.tool-group{min-width:0;--tone:#f8b5c3}
+.tool-group:nth-child(2){--tone:#9de4d5}
+.tool-group:nth-child(3){--tone:#f6d6a7}
+.tool-group h3{font-size:clamp(25px,2.2vw,32px);color:var(--tone);min-height:2.25em;margin:0 0 12px;text-wrap:balance}
+.tool-group ul{list-style:none;margin:0;padding:0}
+.tool-group li{border-top:1px solid #ffffff30;display:flex;align-items:flex-start;gap:14px;padding:19px 0}
+.tool-group svg{width:42px;height:42px;flex:none;color:var(--tone);padding:7px;border:1px solid #ffffff26;border-radius:12px;background:#ffffff0a}
+.tool-group h4{font:700 16px/1.35 DM,Arial,sans-serif;margin:0 0 5px;color:#fff}
+.tool-group p{margin:0;font:400 14px/1.55 DM,Arial,sans-serif;color:#f0edf4;text-wrap:pretty}
+@media(max-width:960px){.tool-grid{grid-template-columns:1fr;gap:32px}.tool-group h3{min-height:0}.tool-group ul{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}}
+@media(max-width:640px){.tool-group ul{display:block}.tool-group li{padding:16px 0}}
+/* Each section carries its own tint. Adjacent edges share a stop. */
+#sky{background-color:#06171c;isolation:isolate;overflow:hidden;transform:translateZ(0)}
+#sky::after{content:none}
+#sky .ambient-effects{opacity:.53}
+#sky .ambient-haze,section>.wave path{filter:none!important}
+main article,main .facts,.site-header,.site-header .mode,.down,.secondary{-webkit-backdrop-filter:none;backdrop-filter:none}
+.site-header{background:#081d25f5}
+section>.wave{pointer-events:none}
+main>#home,main>section{--reach:min(19svh,180px,35%);background-image:linear-gradient(to bottom,var(--top),var(--tint) var(--reach),var(--tint) calc(100% - var(--reach)),var(--bottom))}
+footer{background:rgba(4,35,40,.79)}
+main>#home{--top:rgba(5.0,28.0,33.0,0.0);--tint:rgba(5,28,33,0);--bottom:rgba(112.5,138.5,138.5,0.435)}
+main>#about{--top:rgba(112.5,138.5,138.5,0.435);--tint:rgba(220,249,244,0.87);--bottom:rgba(115.5,139.0,146.5,0.82)}
+main>#research{--top:rgba(115.5,139.0,146.5,0.82);--tint:rgba(11,29,49,0.77);--bottom:rgba(133.0,130.5,131.0,0.82)}
+main>#projects{--top:rgba(133.0,130.5,131.0,0.82);--tint:rgba(255,232,213,0.87);--bottom:rgba(232.5,232.5,229.5,0.83)}
+main>#experience{--top:rgba(232.5,232.5,229.5,0.83);--tint:rgba(210,233,246,0.79);--bottom:rgba(124.5,127.5,147.0,0.785)}
+main>#skills{--top:rgba(124.5,127.5,147.0,0.785);--tint:rgba(39,22,48,0.78);--bottom:rgba(147.0,132.0,126.0,0.82)}
+main>#credentials{--top:rgba(147.0,132.0,126.0,0.82);--tint:rgba(255,242,204,0.86);--bottom:rgba(129.5,138.5,122.0,0.825)}
+main>#contact{--top:rgba(129.5,138.5,122.0,0.825);--tint:rgba(4,35,40,0.79);--bottom:rgba(4.0,35.0,40.0,0.79)}
+body.night main>#home{--top:rgba(5.0,28.0,33.0,0.0);--tint:rgba(5,28,33,0);--bottom:rgba(7.0,33.5,36.5,0.305)}
+body.night main>#about{--top:rgba(7.0,33.5,36.5,0.305);--tint:rgba(9,39,40,0.61);--bottom:rgba(9.0,31.5,42.0,0.675)}
+body.night main>#research{--top:rgba(9.0,31.5,42.0,0.675);--tint:rgba(9,24,44,0.74);--bottom:rgba(29.5,26.5,36.0,0.745)}
+body.night main>#projects{--top:rgba(29.5,26.5,36.0,0.745);--tint:rgba(50,29,28,0.75);--bottom:rgba(33.0,34.0,39.5,0.7)}
+body.night main>#experience{--top:rgba(33.0,34.0,39.5,0.7);--tint:rgba(16,39,51,0.65);--bottom:rgba(26.0,29.5,47.0,0.715)}
+body.night main>#skills{--top:rgba(26.0,29.5,47.0,0.715);--tint:rgba(36,20,43,0.78);--bottom:rgba(46.0,31.5,32.5,0.75)}
+body.night main>#credentials{--top:rgba(46.0,31.5,32.5,0.75);--tint:rgba(56,43,22,0.72);--bottom:rgba(30.0,39.0,31.0,0.755)}
+body.night main>#contact{--top:rgba(30.0,39.0,31.0,0.755);--tint:rgba(4,35,40,0.79);--bottom:rgba(4.0,35.0,40.0,0.79)}
 </style></head>
 <body><div id="sky" aria-hidden="true"><canvas class="landscape-motion"></canvas><div class="landscape-vignette"></div><div class="ambient-effects"><div class="ambient-haze"></div><div class="ambient-meteor"></div><div class="ambient-meteor second"></div><div class="ambient-water"></div></div></div><header class="site-header"><div class="nav-inner"><a class="brand" href="#home" aria-label="Francisco Velarde"><span class="monogram">FV</span><span class="brand-name">Francisco Velarde</span></a><button class="nav-toggle" aria-label="Menu" type="button" aria-expanded="false" aria-controls="site-navigation">Menu <span aria-hidden="true">☰</span></button><nav id="site-navigation" aria-label="Portfolio"><a href="#home">Home</a><a href="#about">About</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><div class="header-controls"><button id="locale" type="button" aria-label="Switch to English">EN</button><div class="sound-control" id="sound-control"><div class="sound-buttons"><button class="sound-toggle" type="button" id="sound-toggle" aria-label="Enable ambient music and interaction sounds" aria-pressed="false" title="Enable sound"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="sound-waves"><path d="M15.5 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><g class="sound-muted"><path d="m16 10 5 5m0-5-5 5"/></g></svg><span class="sound-text">Sound off</span></button><button class="volume-toggle" id="volume-toggle" type="button" aria-label="Background music volume" title="Background volume" aria-expanded="false" aria-controls="volume-popover"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volume-popover" id="volume-popover" hidden><div class="volume-panel"><div class="volume-row"><label for="music-volume">Background music</label><output id="volume-value" for="music-volume">20%</output></div><input type="range" id="music-volume" min="0" max="100" step="1" value="20" aria-label="Background music volume"><div class="music-credit"><a href="https://www.scottbuckley.com.au/library/reverie/" target="_blank" rel="noopener noreferrer">Reverie — Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></div></div></div></div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" aria-label="Animations" title="Pause animations"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c3.4 0 3.4-6 6.8-6s3.4 6 6.8 6 3.4-6 4.4-6"/><path d="M4 7h4m8 10h4" opacity=".65"/><path class="motion-slash" d="M4 4l16 16" stroke-width="1.9"/></svg></button><button class="mode" type="button" aria-label="Toggle dark sections" aria-pressed="false">☾</button></div><span class="sound-status" id="sound-status" role="status" aria-live="polite"></span></div></header>
 <main><div id="home"><div class="intro">
@@ -676,13 +725,13 @@ html:lang(es) h2{overflow-wrap:break-word;text-wrap:balance}
 <a class="down" aria-label="Scroll to profile" href="#about">↓</a></div>
 <section id="about">
     <svg class="wave" aria-hidden="true" viewBox="0 0 1400 720" preserveAspectRatio="none"><g ><path transform="translate(0 0)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(44 29)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(88 58)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(132 87)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(176 116)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(0 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(9 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(18 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(27 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(36 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(45 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(54 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(63 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(72 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(81 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(90 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(99 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(108 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(117 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(126 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(135 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(144 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(153 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/></g></svg><div class="wrap">
-      <div class="section-heading"><div><div class="heading-rule">About</div><h2>Curiosity, grounded in <em>physics.</em></h2></div></div>
+      <div class="section-heading"><div><div class="heading-rule">About</div><h2>What I love about <em>physics.</em></h2></div></div>
       <div class="about-grid">
         <div class="about-copy">
-<p>I’m an Engineering Physics student from Panama at Tecnológico de Monterrey. I build numerical models and work with data from optical systems and Earth observation satellites.</p>
-<p>One question connects these interests for me. How much can we learn about a physical system from the light that reaches us?</p>
-<p>At SmartGrow, I use multispectral imagery to study vegetation. I’d like to bring that same curiosity to stellar and comet spectra.</p><div id="cvLinks" class="cv-links" hidden></div></div>
-        <div class="about-aside"><div class="portrait-frame"><svg viewBox="-160 -160 320 320" aria-hidden="true" fill="none" stroke="currentColor" width="100%" class="instrument"><circle r="92"/><circle r="111"/><circle r="116"/><circle r="142"/><path transform="rotate(0)" d="M0 -116V-134"/><path transform="rotate(5)" d="M0 -116V-123"/><path transform="rotate(10)" d="M0 -116V-123"/><path transform="rotate(15)" d="M0 -116V-134"/><path transform="rotate(20)" d="M0 -116V-123"/><path transform="rotate(25)" d="M0 -116V-123"/><path transform="rotate(30)" d="M0 -116V-134"/><path transform="rotate(35)" d="M0 -116V-123"/><path transform="rotate(40)" d="M0 -116V-123"/><path transform="rotate(45)" d="M0 -116V-134"/><path transform="rotate(50)" d="M0 -116V-123"/><path transform="rotate(55)" d="M0 -116V-123"/><path transform="rotate(60)" d="M0 -116V-134"/><path transform="rotate(65)" d="M0 -116V-123"/><path transform="rotate(70)" d="M0 -116V-123"/><path transform="rotate(75)" d="M0 -116V-134"/><path transform="rotate(80)" d="M0 -116V-123"/><path transform="rotate(85)" d="M0 -116V-123"/><path transform="rotate(90)" d="M0 -116V-134"/><path transform="rotate(95)" d="M0 -116V-123"/><path transform="rotate(100)" d="M0 -116V-123"/><path transform="rotate(105)" d="M0 -116V-134"/><path transform="rotate(110)" d="M0 -116V-123"/><path transform="rotate(115)" d="M0 -116V-123"/><path transform="rotate(120)" d="M0 -116V-134"/><path transform="rotate(125)" d="M0 -116V-123"/><path transform="rotate(130)" d="M0 -116V-123"/><path transform="rotate(135)" d="M0 -116V-134"/><path transform="rotate(140)" d="M0 -116V-123"/><path transform="rotate(145)" d="M0 -116V-123"/><path transform="rotate(150)" d="M0 -116V-134"/><path transform="rotate(155)" d="M0 -116V-123"/><path transform="rotate(160)" d="M0 -116V-123"/><path transform="rotate(165)" d="M0 -116V-134"/><path transform="rotate(170)" d="M0 -116V-123"/><path transform="rotate(175)" d="M0 -116V-123"/><path transform="rotate(180)" d="M0 -116V-134"/><path transform="rotate(185)" d="M0 -116V-123"/><path transform="rotate(190)" d="M0 -116V-123"/><path transform="rotate(195)" d="M0 -116V-134"/><path transform="rotate(200)" d="M0 -116V-123"/><path transform="rotate(205)" d="M0 -116V-123"/><path transform="rotate(210)" d="M0 -116V-134"/><path transform="rotate(215)" d="M0 -116V-123"/><path transform="rotate(220)" d="M0 -116V-123"/><path transform="rotate(225)" d="M0 -116V-134"/><path transform="rotate(230)" d="M0 -116V-123"/><path transform="rotate(235)" d="M0 -116V-123"/><path transform="rotate(240)" d="M0 -116V-134"/><path transform="rotate(245)" d="M0 -116V-123"/><path transform="rotate(250)" d="M0 -116V-123"/><path transform="rotate(255)" d="M0 -116V-134"/><path transform="rotate(260)" d="M0 -116V-123"/><path transform="rotate(265)" d="M0 -116V-123"/><path transform="rotate(270)" d="M0 -116V-134"/><path transform="rotate(275)" d="M0 -116V-123"/><path transform="rotate(280)" d="M0 -116V-123"/><path transform="rotate(285)" d="M0 -116V-134"/><path transform="rotate(290)" d="M0 -116V-123"/><path transform="rotate(295)" d="M0 -116V-123"/><path transform="rotate(300)" d="M0 -116V-134"/><path transform="rotate(305)" d="M0 -116V-123"/><path transform="rotate(310)" d="M0 -116V-123"/><path transform="rotate(315)" d="M0 -116V-134"/><path transform="rotate(320)" d="M0 -116V-123"/><path transform="rotate(325)" d="M0 -116V-123"/><path transform="rotate(330)" d="M0 -116V-134"/><path transform="rotate(335)" d="M0 -116V-123"/><path transform="rotate(340)" d="M0 -116V-123"/><path transform="rotate(345)" d="M0 -116V-134"/><path transform="rotate(350)" d="M0 -116V-123"/><path transform="rotate(355)" d="M0 -116V-123"/><g transform="rotate(0)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(45)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(90)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(135)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(180)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(225)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(270)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(315)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><circle r="14" fill="#f1c774"/></svg><img class="profile-portrait" id="profile-portrait" src="assets/images/profile.png" alt="Francisco Javier Velarde Carrasco" width="280" height="280" loading="lazy" decoding="async"><span class="portrait-fallback" id="portrait-fallback" hidden aria-hidden="true">FV</span></div><div class="facts">
+<p>I’m from Panama and I study Engineering Physics at Tecnológico de Monterrey. I’ve built numerical models and worked with data from optical systems and Earth observation satellites.</p>
+<p>If you asked me why I like physics, I’d probably point to the nearest window. How come I can see the street through the glass during the day, but at night I often see my own reflection? I love that something I see every day can still make me stop and wonder. For me, physics is a way to understand the world around us and, in a way, ourselves.</p>
+<p>At SmartGrow, a startup where I work with multispectral imagery from NASA and Copernicus, I study how vegetation changes over time. I’m curious about what else light can tell us, especially when it comes from a star or a comet.</p><div id="cvLinks" class="cv-links" hidden></div></div>
+        <div class="about-aside"><div class="portrait-frame"><svg viewBox="-160 -160 320 320" aria-hidden="true" fill="none" stroke="currentColor" width="100%" class="instrument"><circle r="92"/><circle r="111"/><circle r="116"/><circle r="142"/><path transform="rotate(0)" d="M0 -116V-134"/><path transform="rotate(5)" d="M0 -116V-123"/><path transform="rotate(10)" d="M0 -116V-123"/><path transform="rotate(15)" d="M0 -116V-134"/><path transform="rotate(20)" d="M0 -116V-123"/><path transform="rotate(25)" d="M0 -116V-123"/><path transform="rotate(30)" d="M0 -116V-134"/><path transform="rotate(35)" d="M0 -116V-123"/><path transform="rotate(40)" d="M0 -116V-123"/><path transform="rotate(45)" d="M0 -116V-134"/><path transform="rotate(50)" d="M0 -116V-123"/><path transform="rotate(55)" d="M0 -116V-123"/><path transform="rotate(60)" d="M0 -116V-134"/><path transform="rotate(65)" d="M0 -116V-123"/><path transform="rotate(70)" d="M0 -116V-123"/><path transform="rotate(75)" d="M0 -116V-134"/><path transform="rotate(80)" d="M0 -116V-123"/><path transform="rotate(85)" d="M0 -116V-123"/><path transform="rotate(90)" d="M0 -116V-134"/><path transform="rotate(95)" d="M0 -116V-123"/><path transform="rotate(100)" d="M0 -116V-123"/><path transform="rotate(105)" d="M0 -116V-134"/><path transform="rotate(110)" d="M0 -116V-123"/><path transform="rotate(115)" d="M0 -116V-123"/><path transform="rotate(120)" d="M0 -116V-134"/><path transform="rotate(125)" d="M0 -116V-123"/><path transform="rotate(130)" d="M0 -116V-123"/><path transform="rotate(135)" d="M0 -116V-134"/><path transform="rotate(140)" d="M0 -116V-123"/><path transform="rotate(145)" d="M0 -116V-123"/><path transform="rotate(150)" d="M0 -116V-134"/><path transform="rotate(155)" d="M0 -116V-123"/><path transform="rotate(160)" d="M0 -116V-123"/><path transform="rotate(165)" d="M0 -116V-134"/><path transform="rotate(170)" d="M0 -116V-123"/><path transform="rotate(175)" d="M0 -116V-123"/><path transform="rotate(180)" d="M0 -116V-134"/><path transform="rotate(185)" d="M0 -116V-123"/><path transform="rotate(190)" d="M0 -116V-123"/><path transform="rotate(195)" d="M0 -116V-134"/><path transform="rotate(200)" d="M0 -116V-123"/><path transform="rotate(205)" d="M0 -116V-123"/><path transform="rotate(210)" d="M0 -116V-134"/><path transform="rotate(215)" d="M0 -116V-123"/><path transform="rotate(220)" d="M0 -116V-123"/><path transform="rotate(225)" d="M0 -116V-134"/><path transform="rotate(230)" d="M0 -116V-123"/><path transform="rotate(235)" d="M0 -116V-123"/><path transform="rotate(240)" d="M0 -116V-134"/><path transform="rotate(245)" d="M0 -116V-123"/><path transform="rotate(250)" d="M0 -116V-123"/><path transform="rotate(255)" d="M0 -116V-134"/><path transform="rotate(260)" d="M0 -116V-123"/><path transform="rotate(265)" d="M0 -116V-123"/><path transform="rotate(270)" d="M0 -116V-134"/><path transform="rotate(275)" d="M0 -116V-123"/><path transform="rotate(280)" d="M0 -116V-123"/><path transform="rotate(285)" d="M0 -116V-134"/><path transform="rotate(290)" d="M0 -116V-123"/><path transform="rotate(295)" d="M0 -116V-123"/><path transform="rotate(300)" d="M0 -116V-134"/><path transform="rotate(305)" d="M0 -116V-123"/><path transform="rotate(310)" d="M0 -116V-123"/><path transform="rotate(315)" d="M0 -116V-134"/><path transform="rotate(320)" d="M0 -116V-123"/><path transform="rotate(325)" d="M0 -116V-123"/><path transform="rotate(330)" d="M0 -116V-134"/><path transform="rotate(335)" d="M0 -116V-123"/><path transform="rotate(340)" d="M0 -116V-123"/><path transform="rotate(345)" d="M0 -116V-134"/><path transform="rotate(350)" d="M0 -116V-123"/><path transform="rotate(355)" d="M0 -116V-123"/><g transform="rotate(0)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(45)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(90)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(135)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(180)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(225)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><g transform="rotate(270)"><path d="M0 -150L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -150L16 -16L0 0Z"/></g><g transform="rotate(315)"><path d="M0 -87L16 -16L0 0L-16 -16Z"/><path fill="currentColor" d="M0 -87L16 -16L0 0Z"/></g><circle r="14" fill="#f1c774"/></svg><img class="profile-portrait" id="profile-portrait" src="assets/images/profile.png" alt="Francisco Javier Velarde Carrasco" width="280" height="280" loading="eager" decoding="async"><span class="portrait-fallback" id="portrait-fallback" hidden aria-hidden="true">FV</span></div><div class="facts">
           <div class="fact"><span>University</span><b>Tecnológico de Monterrey</b></div>
           <div class="fact"><span>Program</span><b>Engineering Physics</b></div>
           <div class="fact"><span>Expected graduation</span><b>2028</b></div>
@@ -860,7 +909,7 @@ html:lang(es) h2{overflow-wrap:break-word;text-wrap:balance}
         <h3>Volunteering &amp; social service</h3>
         <div class="service-grid">
           <article class="service-card"><div class="service-meta"><time>2025–2026</time><span>Volunteering</span></div><h4>JANN</h4><p>Tutored primary and secondary school children in mathematics, helping them understand concepts and practice problem-solving.</p></article>
-          <article class="service-card"><div class="service-meta"><span>Volunteering</span></div><h4>CSoftmty — Ciberistas</h4><p>Delivered virtual workshops and learning activities for children.</p></article>
+          <article class="service-card"><div class="service-meta"><span>Volunteering</span></div><h4>CSoftmty - Ciberistas</h4><p>Delivered virtual workshops and learning activities for children.</p></article>
           <article class="service-card"><div class="service-meta"><time>2024</time><span>Volunteering</span></div><h4>Altoparlante, A.C.</h4><p>Volunteered as support staff, helping maintain the facilities of an equine-assisted therapy organization in Monterrey.</p></article>
           <article class="service-card"><div class="service-meta"><time>2025</time><span>Volunteering</span></div><h4>Voluntariado TEC</h4><p>Participated in student volunteering activities at Tecnológico de Monterrey.</p></article>
         </div>
@@ -870,11 +919,22 @@ html:lang(es) h2{overflow-wrap:break-word;text-wrap:balance}
   <section id="skills">
     <svg class="wave" aria-hidden="true" viewBox="0 0 1400 720" preserveAspectRatio="none"><g transform="translate(1400 0) scale(-1 1)"><path transform="translate(0 0)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(44 29)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(88 58)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(132 87)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(176 116)" fill="currentColor" opacity=".056" style="filter:drop-shadow(-5px -4px 9px #0005)" d="M-300 530 C320 340 430 1030 970 421 S1160 165 1460 -140 L1600 900 H-300Z"/><path transform="translate(0 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(9 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(18 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(27 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(36 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(45 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(54 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(63 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(72 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(81 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(90 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(99 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(108 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(117 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(126 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(135 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(144 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/><path transform="translate(153 0)" fill="none" stroke="currentColor" opacity=".14" d="M870 760C1360 510 890 210 1250 150S1230 460 1150 310S1400 -40 1520 55"/></g><g fill="currentColor" opacity=".5"><path transform="translate(95 565)" d="M0 0h5v10h10v5H5v10H0V15h-10v-5H0Z"/><path transform="translate(204 600)" d="M0 0h5v10h10v5H5v10H0V15h-10v-5H0Z"/><path transform="translate(259 505)" d="M0 0h5v10h10v5H5v10H0V15h-10v-5H0Z"/><path transform="translate(523 113)" d="M0 0h5v10h10v5H5v10H0V15h-10v-5H0Z"/><path transform="translate(1260 48)" d="M0 0h5v10h10v5H5v10H0V15h-10v-5H0Z"/></g></svg><div class="wrap">
       <div class="section-heading"><div><div class="heading-rule">Capabilities</div><h2>Tools of the <em>trade.</em></h2></div></div>
-      <div class="skills-grid">
-        <article class="skill"><h3>Scientific programming</h3><p>Python | MATLAB | R | C++ | Streamlit</p></article>
-        <article class="skill"><h3>Scientific &amp; engineering tools</h3><p>ArcGIS Pro | ArcPy | StoryMaps | Ansys Zemax OpticStudio</p></article>
-        <article class="skill"><h3>Physical &amp; numerical methods</h3><p>Modeling | Simulation | FEA | FFT | MTF | Remote sensing</p></article>
-      </div>
+      <div class="tool-grid"><div class="tool-group"><h3>Scientific programming</h3><ul><li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10V6Q9 3 13 3H19Q23 3 23 7V13Q23 16 19 16H12Q8 16 8 20V23H6Q3 23 3 19V14Q3 10 7 10H16M23 22V26Q23 29 19 29H13Q9 29 9 25V21Q9 18 13 18H20Q25 18 25 13V10H26Q29 10 29 14V18Q29 22 25 22H16M13 6.5h.8M19 25.5h.8"/></svg><div><h4>Python</h4><p>A language I use to process measurements and build numerical models.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L10 15L20 4Q25 7 30 26L19 21L14 26L10 18Z M10 18L20 4L19 21M14 26L20 4"/></svg><div><h4>MATLAB</h4><p>A numerical computing environment for working with matrices, signals and plots.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M23 20C34 13 26 5 15 5S-2 15 6 20Q9 22 12 22M13 26V11H19C25 11 25 18 19 18H13M18 18L25 26"/></svg><div><h4>R</h4><p>A statistical language for exploring data and comparing distributions.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5L15 4L4 10V22L15 28L19 26M16 12A5 5 0 1 0 16 20M18 16H23M20.5 13.5V18.5M25 16H30M27.5 13.5V18.5"/></svg><div><h4>C++</h4><p>A compiled language for calculations that repeat millions of times.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9L8 24H24L30 9L16 18Z M9 13L16 6L23 13M8 24L16 18L24 24"/></svg><div><h4>Streamlit</h4><p>A Python framework for turning a model into an interactive app, like Explorador Solar.</p></div></li>
+</ul></div><div class="tool-group"><h3>Scientific &amp; engineering tools</h3><ul><li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3A13 13 0 1 0 16 29A13 13 0 1 0 16 3M3 16H29M16 3Q4 16 16 29Q28 16 16 3M6 9Q16 13 26 9M6 23Q16 19 26 23"/></svg><div><h4>ArcGIS Pro</h4><p>Desktop GIS software for comparing satellite images and mapping vegetation indices.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L16 4L29 10L16 16Z M3 16L12 20M3 22L12 26M19 18L15 22L19 26M25 18L29 22L25 26M23 17L21 27"/></svg><div><h4>ArcPy</h4><p>A Python library that automates geoprocessing across multiple satellite scenes.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7L12 4L21 8L29 5V25L21 28L12 24L3 27ZM12 4V24M21 8V28M6 13L9 12M15 13L18 14M15 17L18 18"/></svg><div><h4>ArcGIS StoryMaps</h4><p>A publishing tool that combines maps, images and text to explain geographic patterns.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3Q5 16 13 29Q21 16 13 3M2 8H13L29 16L13 24H2M2 16H29"/></svg><div><h4>Ansys Zemax OpticStudio</h4><p>Optical design software for tracing rays and evaluating how glass affects image quality.</p></div></li>
+</ul></div><div class="tool-group"><h3>Physical &amp; numerical methods</h3><ul><li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3V27H29M8 22Q13 7 28 6M8 18h1M14 14h1M18 7h1M24 10h1"/></svg><div><h4>Modeling</h4><p>Expressing a physical process in equations, such as heat diffusion in steel.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 24Q15 1 29 24M3 24Q13 -10 23 24M3 24H29M17 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg><div><h4>Simulation</h4><p>Running a model under different conditions to see how the system responds.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6L17 3L28 10L25 27L7 28ZM4 6L15 16L17 3M28 10L15 16L25 27M7 28L15 16M5 18L15 16L27 19M16 28L15 16"/></svg><div><h4>Finite elements (FEA)</h4><p>Dividing a structure into small elements to estimate stress and deformation.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9Q5 0 9 9T16 9T23 9T30 9M3 28H29M6 28V23M11 28V16M16 28V25M21 28V19M26 28V24"/></svg><div><h4>Fast Fourier transform (FFT)</h4><p>An algorithm that reveals the frequencies present in a signal, such as a vibration.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4V28H29M4 6C18 6 13 23 28 25M9 23V15M13 23V19M21 6V13M24 6V13M27 6V13"/></svg><div><h4>Modulation transfer function (MTF)</h4><p>A measure of how well an optical system preserves contrast at different levels of detail.</p></div></li>
+<li><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9L17 3L23 9L17 15ZM9 11L4 16L8 20L13 15ZM21 5L24 2L29 7L26 10ZM17 18L13 25M20 16L27 23M4 30Q16 22 29 28"/></svg><div><h4>Remote sensing</h4><p>Using satellite measurements to track changes in vegetation and moisture.</p></div></li>
+</ul></div></div>
     </div>
   </section>
   <section id="credentials" class="research">
@@ -939,11 +999,8 @@ const locale=(()=>{
  "Computational physics | Optics | Earth observation": "Física computacional | Óptica | Observación de la Tierra",
  "Explore my work": "Ver proyectos",
  "About me": "Sobre mí",
- "Curiosity, grounded in": "La curiosidad y la",
+ "What I love about": "Lo que me gusta de la",
  "physics.": "física.",
- "I’m an Engineering Physics student from Panama at Tecnológico de Monterrey. I build numerical models and work with data from optical systems and Earth observation satellites.": "Soy panameño y estudio Ingeniería Física Industrial en el Tecnológico de Monterrey. Desarrollo modelos numéricos y trabajo con datos de sistemas ópticos y satélites de observación terrestre.",
- "One question connects these interests for me. How much can we learn about a physical system from the light that reaches us?": "Hay una pregunta que une estos intereses. ¿Cuánto podemos aprender de un sistema físico a partir de la luz que nos llega?",
- "At SmartGrow, I use multispectral imagery to study vegetation. I’d like to bring that same curiosity to stellar and comet spectra.": "En SmartGrow uso imágenes multiespectrales para estudiar la vegetación. Me gustaría explorar con esa misma curiosidad los espectros de estrellas y cometas.",
  "University": "Universidad",
  "Program": "Carrera",
  "Engineering Physics": "Ingeniería Física Industrial",
@@ -1206,7 +1263,7 @@ const locale=(()=>{
  "Science Olympiads & iGEM": "Olimpiadas científicas e iGEM",
  "Science and mathematical modeling activities": "Actividades científicas y de modelación matemática",
  "View more credentials": "Ver más credenciales",
- "Let's": "Sigamos en",
+ "Let's": "Pongámonos en",
  "connect.": "contacto.",
  "Open to opportunities in scientific research, computational engineering and international academic collaboration.": "Me interesan las oportunidades de investigación científica, ingeniería computacional y colaboración académica internacional.",
  "Connect on LinkedIn ↗": "Conectar en LinkedIn ↗",
@@ -1255,7 +1312,32 @@ const locale=(()=>{
  "Explorador Solar main interface and electricity-cost inputs": "Interfaz y datos de costo eléctrico en Explorador Solar",
  "Rainflow histogram of stress ranges and cycle counts": "Histograma Rainflow de rangos de esfuerzo y ciclos",
  "Simulated temperature profiles of SAE 1006 and SAE 1010 steel at the 675 degree cold-point threshold": "Perfiles térmicos simulados de los aceros SAE 1006 y SAE 1010 cuando el punto frío alcanza 675 °C",
- "Tangential MTF loss by wavelength and field angle in Zemax and Python": "Pérdida de MTF tangencial según la longitud de onda y el ángulo de campo en Zemax y Python"
+ "Tangential MTF loss by wavelength and field angle in Zemax and Python": "Pérdida de MTF tangencial según la longitud de onda y el ángulo de campo en Zemax y Python",
+ "I’m from Panama and I study Engineering Physics at Tecnológico de Monterrey. I’ve built numerical models and worked with data from optical systems and Earth observation satellites.": "Soy panameño y estudio Ingeniería Física Industrial en el Tec de Monterrey. He desarrollado modelos numéricos y he trabajado en proyectos con datos de sistemas ópticos y satélites de observación terrestre.",
+ "If you asked me why I like physics, I’d probably point to the nearest window. How come I can see the street through the glass during the day, but at night I often see my own reflection? I love that something I see every day can still make me stop and wonder. For me, physics is a way to understand the world around us and, in a way, ourselves.": "Si me preguntaras por qué me gusta la física, probablemente te diría que mires por la ventana. ¿Por qué de día ves la calle y de noche, con la luz encendida, ves tu propio reflejo? Me encanta que algo tan cotidiano me haga detenerme a pensar. Para mí, la física es un puente para entender lo que nos rodea y, de paso, entendernos un poco mejor.",
+ "At SmartGrow, a startup where I work with multispectral imagery from NASA and Copernicus, I study how vegetation changes over time. I’m curious about what else light can tell us, especially when it comes from a star or a comet.": "En SmartGrow, una startup en la que participo, uso imágenes multiespectrales de la NASA y de Copernicus para estudiar cómo cambia la vegetación. Me gustaría llevar esa misma curiosidad un poco más lejos y explorar los espectros de estrellas y cometas.",
+ "View score report ↗": "Ver informe de resultados ↗",
+ "English proficiency": "Dominio del inglés",
+ "A language I use to process measurements and build numerical models.": "Lenguaje que uso para procesar mediciones y construir modelos numéricos.",
+ "A numerical computing environment for working with matrices, signals and plots.": "Entorno de cálculo numérico para trabajar con matrices, señales y gráficas.",
+ "A statistical language for exploring data and comparing distributions.": "Lenguaje estadístico para explorar datos y comparar distribuciones.",
+ "A compiled language for calculations that repeat millions of times.": "Lenguaje compilado que permite ejecutar cálculos repetitivos de forma eficiente.",
+ "A Python framework for turning a model into an interactive app, like Explorador Solar.": "Biblioteca de Python con la que convertimos el modelo de Explorador Solar en una aplicación interactiva.",
+ "Desktop GIS software for comparing satellite images and mapping vegetation indices.": "Programa de análisis geográfico para comparar imágenes satelitales y mapear índices de vegetación.",
+ "A Python library that automates geoprocessing across multiple satellite scenes.": "Biblioteca de Python para automatizar el procesamiento de varias escenas satelitales.",
+ "A publishing tool that combines maps, images and text to explain geographic patterns.": "Herramienta para explicar patrones geográficos mediante mapas, imágenes y relatos interactivos.",
+ "Optical design software for tracing rays and evaluating how glass affects image quality.": "Software de diseño óptico para trazar rayos y evaluar cómo afecta el vidrio a la calidad de imagen.",
+ "Expressing a physical process in equations, such as heat diffusion in steel.": "Representar un proceso físico con ecuaciones, como la difusión del calor en el acero.",
+ "Modeling": "Modelación",
+ "Running a model under different conditions to see how the system responds.": "Ejecutar un modelo en distintas condiciones para observar cómo responde el sistema.",
+ "Simulation": "Simulación",
+ "Dividing a structure into small elements to estimate stress and deformation.": "Dividir una estructura en elementos pequeños para estimar esfuerzos y deformaciones.",
+ "Finite elements (FEA)": "Elementos finitos (FEA)",
+ "An algorithm that reveals the frequencies present in a signal, such as a vibration.": "Algoritmo para identificar las frecuencias presentes en una señal, como la vibración de una estructura.",
+ "Fast Fourier transform (FFT)": "Transformada rápida de Fourier (FFT)",
+ "A measure of how well an optical system preserves contrast at different levels of detail.": "Medida de cuánto contraste conserva un sistema óptico al reproducir detalles de distintos tamaños.",
+ "Modulation transfer function (MTF)": "Función de transferencia de modulación (MTF)",
+ "Using satellite measurements to track changes in vegetation and moisture.": "Estudiar a distancia los cambios en la vegetación y la humedad a partir de mediciones satelitales."
 };
  const button=document.querySelector('#locale');
  let lang='es';
@@ -1263,7 +1345,13 @@ const locale=(()=>{
  const translate=s=>{
   const k=s.trim().replace(/\s+/g,' ');
   if(Object.prototype.hasOwnProperty.call(dict,k))return s.replace(s.trim(),dict[k]);
-  if(k.includes(' | '))return k.split(' | ').map(translate).join(' | ');
+  if(k.includes('|'))return k.split(/\s*\|\s*/).map(translate).join(' | ');
+  if(/^view score report( ↗)?$/i.test(k))return 'Ver informe de resultados'+(k.endsWith('↗')?' ↗':'');
+  if(/english proficiency/i.test(k))return s.replace(/english proficiency/ig,'Dominio del inglés');
+  if(/^\d{1,2}\s+[a-z]+\.?\s+\d{4}$/i.test(k)){
+   const months={jan:'ene',feb:'feb',mar:'mar',apr:'abr',may:'may',jun:'jun',jul:'jul',aug:'ago',sep:'sep',oct:'oct',nov:'nov',dec:'dic'};
+   return k.replace(/[a-z]+\.?/i,m=>months[m.slice(0,3).toLowerCase()]?months[m.slice(0,3).toLowerCase()]+'.':m);
+  }
   return s.replace(/^Showing (\d+) of (\d+) (projects|entries)/,(_,a,b,c)=>a+' de '+b+(c==='projects'?' proyectos':' credenciales'))
    .replace(/^View more projects/,'Ver más proyectos').replace(/^View more credentials/,'Ver más credenciales')
    .replace(/^View project: /,'Ver proyecto de ').replace(/^Enlarge: (.*)/,(_,x)=>'Ampliar · '+translate(x))
@@ -1341,28 +1429,13 @@ const tau=Math.PI*2;
   }
 
 const links=[...document.querySelectorAll('nav a')],mode=document.querySelector('.mode');
-const sky=document.querySelector('#sky'), stops=links.map(a=>document.querySelector(a.hash));
-// A single gradient is mapped to the viewport from the actual section boundaries.
-const dayPalette=[[5,28,33,0],[220,249,244,.87],[11,29,49,.77],[255,232,213,.87],[210,233,246,.79],[39,22,48,.78],[255,242,204,.86],[4,35,40,.79]];
-const nightPalette=[[5,28,33,0],[9,39,40,.61],[9,24,44,.74],[50,29,28,.75],[16,39,51,.65],[36,20,43,.78],[56,43,22,.72],[4,35,40,.79]];
-function blend(){
- const h=sky.clientHeight||innerHeight, palette=document.body.classList.contains('night')?nightPalette:dayPalette;
- const boundaries=stops.map(el=>el.getBoundingClientRect().top), gradient=[];
- const color=c=>'rgba('+c.slice(0,3).map(Math.round).join(',')+','+c[3].toFixed(3)+')';
- const maxFade=Math.min(240,Math.max(135,h*.26));
- for(let i=1;i<boundaries.length;i++){
-   const b=boundaries[i], fade=Math.min(maxFade,(b-boundaries[i-1])*.46,i<boundaries.length-1?(boundaries[i+1]-b)*.46:maxFade);
-   if(b+fade<0||b-fade>h)continue;
-   for(let j=0;j<=8;j++){
-     const t=j/8,u=t*t*(3-2*t),c=palette[i-1].map((v,k)=>v+(palette[i][k]-v)*u);
-     gradient.push(color(c)+' '+(b-fade+2*fade*t).toFixed(1)+'px');
-   }
- }
- const at=boundaries.reduce((index,y,i)=>y<h*.55?i:index,0);
- if(!gradient.length)gradient.push(color(palette[at]),color(palette[at]));
- sky.style.setProperty('--scene-wash' ,'linear-gradient(to bottom,'+gradient.join(',')+')');
- sky.style.setProperty('--ambient-strength',String(at===0?.95:document.body.classList.contains('night')?.48:[1,.29,.52,.23,.36,.45,.23,.48][at]));
- return boundaries;
+const stops=links.map(a=>document.querySelector(a.hash));
+// Navigation uses cached document coordinates. Scrolling never rebuilds the background.
+let offsets=[],bottom=0;
+function measure(){
+ offsets=stops.map(el=>el.getBoundingClientRect().top+scrollY);
+ bottom=document.documentElement.scrollHeight-innerHeight-3;
+ active();
 }
 // Four independently phased points follow four of the already-drawn curves.
 document.querySelectorAll('section>.wave').forEach((wave,i)=>{
@@ -1378,9 +1451,10 @@ document.querySelectorAll('section>.wave').forEach((wave,i)=>{
  });
 });
 let lastLink;function active(){
- const positions=blend();
- let current=links.filter((a,i)=>positions[i]<innerHeight*.4).pop()||links[0];
- if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)current=links.at(-1);
+ const y=scrollY,marker=y+innerHeight*.4;
+ let current=links[0];
+ for(let i=1;i<offsets.length&&offsets[i]<marker;i++)current=links[i];
+ if(y>=bottom)current=links.at(-1);
  if(current===lastLink)return;lastLink=current;
  links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  document.querySelector('nav').style.setProperty('--glow',['#99ffda','#8effea','#97ccff','#ffac80','#b0dcff','#ff93a7','#ffd783','#95ffdf'][links.indexOf(current)])
@@ -1391,8 +1465,9 @@ for(let [x,y] of [[12,31],[77,22],[86,49],[22,65],[29,19],[72,72],[8,56],[90,15]
 }
 let queued=false;
 function frame(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;active()})}}
-new ResizeObserver(frame).observe(document.querySelector('main'));
-addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{drawCharts();active()});drawCharts();active();
+const sizes=new ResizeObserver(measure);
+[...stops,document.querySelector('footer')].forEach(el=>sizes.observe(el));
+addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{drawCharts();measure()});drawCharts();measure();
 </script>
 
 <script>
@@ -1811,7 +1886,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
  if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
    entries.forEach(entry=>entry.target.classList.toggle('motion-in-view',entry.isIntersecting));
-  },{root:null,rootMargin:'0px',threshold:0});
+  },{root:null,rootMargin:'180px 0px',threshold:0});
   sections.forEach(section=>observer.observe(section));
  }else sections.forEach(section=>section.classList.add('motion-in-view'));
  const visibility=()=>root.classList.toggle('motion-hidden',document.hidden);
@@ -1841,9 +1916,11 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
    const side=1-smooth(.35,1,Math.abs(x-cx)/width);
    return side*smooth(-.035,.10,t)*(1-smooth(.20,1,t));
  };
- function motionMask(){
+ async function motionMask(){
    const w=512,h=256,data=new Uint8Array(w*h*4);
-   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   for(let j=0;j<h;j++){
+    if(j%8===0)await new Promise(resolve=>requestAnimationFrame(resolve));
+    for(let i=0;i<w;i++){
      const x=(i+.5)/w,y=(j+.5)/h;
      // Left-hand upper wisps, then the lower-left illuminated bank of clouds.
      const left=Math.max(ellipse(x,y,.035,.070,.105,.17),ellipse(x,y,.146,.025,.080,.100),
@@ -1868,6 +1945,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
      const motion=1-fixedArchitecture,k=(j*w+i)*4;
      data[k]=Math.round(255*left*motion);data[k+1]=Math.round(255*right*motion);
      data[k+2]=Math.round(255*lake*motion);data[k+3]=Math.round(255*trees*motion);
+   }
    }
    return {w,h,data};
  }
@@ -1909,8 +1987,7 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
    pixel*=1.0+m.b*.016*sin(p.y*330.0+t*1.3+p.x*18.0);
    gl_FragColor=vec4(pixel,1.0);
  }`;
- function init(){
-   if(motionDisabled()){return}
+ function init(mask){
    let gl;
    try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});}catch{}
    if(!gl)return;
@@ -1935,18 +2012,20 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
     };
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
     setTexture(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img));
-    const mask=motionMask();
+
     setTexture(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,mask.w,mask.h,0,gl.RGBA,gl.UNSIGNED_BYTE,mask.data));
     gl.uniform1i(gl.getUniformLocation(program,'uImage'),0);gl.uniform1i(gl.getUniformLocation(program,'uRegions'),1);
     const cover=gl.getUniformLocation(program,'uCover'),time=gl.getUniformLocation(program,'uTime');
-    const IDLE_INTERVAL=40,SCROLL_INTERVAL=100,SCROLL_GRACE=180;
+    const IDLE_INTERVAL=40,SCROLL_GRACE=180;
     let elapsed=0,last=0,raf=0,running=false,failed=false,lastScroll=-Infinity;
     addEventListener('scroll',()=>{lastScroll=performance.now()},{passive:true});
-    const intervalAt=now=>now-lastScroll<SCROLL_GRACE?SCROLL_INTERVAL:IDLE_INTERVAL;
+
+    let drawnWidth=0,drawnHeight=0;
     function size(){
       const w=sky.clientWidth,h=sky.clientHeight;if(!w||!h)return;
+      drawnWidth=w;drawnHeight=h;
       // Bound GPU work and match the existing cover/background-position on desktops and phones.
-      const pixelRatio=Math.min(devicePixelRatio||1,1.2,Math.sqrt(1800000/(w*h)));
+      const pixelRatio=Math.min(devicePixelRatio||1,1.2,Math.sqrt(1450000/(w*h)));
       canvas.width=Math.max(1,Math.round(w*pixelRatio));canvas.height=Math.max(1,Math.round(h*pixelRatio));
       gl.viewport(0,0,canvas.width,canvas.height);
       const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),rw=img.naturalWidth*scale,rh=img.naturalHeight*scale;
@@ -1958,8 +2037,8 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
       if(!running)return;
       if(!last)last=now;
       const dt=now-last;
-      if(dt>=intervalAt(now)){
-       elapsed+=Math.min(dt,250)/1000;last=now;
+      if(now-lastScroll>=SCROLL_GRACE&&dt>=IDLE_INTERVAL){
+       elapsed+=Math.min(dt,80)/1000;last=now;
        gl.uniform1f(time,elapsed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
       }
       raf=requestAnimationFrame(step);
@@ -1969,15 +2048,15 @@ addEventListener('scroll',frame,{passive:true});addEventListener('resize',()=>{d
       if(failed||running||motionDisabled()||document.hidden||gl.isContextLost())return;
       size();sky.classList.add('landscape-active');running=true;last=0;raf=requestAnimationFrame(step);
     };
-    addEventListener('resize',()=>{if(running)size()},{passive:true});
-    canvas.addEventListener('webglcontextlost',()=>{failed=true;stop()});
+    addEventListener('resize',()=>{if(running&&(sky.clientWidth!==drawnWidth||sky.clientHeight!==drawnHeight))size()},{passive:true});
+    canvas.addEventListener('webglcontextlost',()=>{failed=true;canvas.style.visibility='hidden';stop()});
     resume();
    }catch{sky.classList.remove('landscape-active')}
  }
  let initialized=false,ready=false,loading=false;
  const onPreference=()=>{
   if(motionDisabled()||document.hidden){stop();return}
-  if(ready){if(!initialized){initialized=true;init()}else resume()}
+  if(ready){if(!initialized){initialized=true;motionMask().then(init).catch(()=>stop())}else resume()}
   else if(!loading){loading=true;img.src=backdrop}
  };
  window.addEventListener('portfolio-motion-change',onPreference);
