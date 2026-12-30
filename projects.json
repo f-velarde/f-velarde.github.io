@@ -507,6 +507,257 @@
           "caption": "Conceptual workflow summarized from the team report. No hardware, detection accuracy or alert thresholds validated."
         }
       ]
+    },
+    {
+      "id": "frozono",
+      "organization": "Frozono",
+      "symbol": "❄",
+      "category": "Computational Engineering",
+      "metadata": "Academic team project · 2025 · Tecnológico de Monterrey",
+      "title": "Passive thermal insulation and temperature monitoring",
+      "description": "Designing and testing a low-cost insulated container, with Arduino temperature logging and a heat-transfer model.",
+      "tags": [
+        "Heat transfer",
+        "Arduino",
+        "Data fitting"
+      ],
+      "headline": "15.5 °C",
+      "headline_context": "Measured after 24 h in the preliminary test",
+      "introduction": "Our team built a passive cooler from readily available materials. The challenge was to slow heat entering the container without active refrigeration, while recording the internal temperature over time.",
+      "metrics": [
+        {
+          "value": "24 h",
+          "label": "Preliminary test duration"
+        },
+        {
+          "value": "10 s",
+          "label": "Temperature sampling interval"
+        },
+        {
+          "value": "4,000+",
+          "label": "Recorded data points used for fitting"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "I participated in building and testing the team prototype and interpreting the thermal behavior. We used expanded polystyrene, reflective aluminum and an Arduino-based temperature sensor to connect the physics with a working experiment.",
+      "approach": [
+        "Study conduction, convection and radiation to select the insulating materials and design.",
+        "Record internal temperature with a DS18B20 sensor and Arduino.",
+        "Fit an exponential temperature model based on Newton’s law of cooling using Excel Solver."
+      ],
+      "outcome": "The initial test reached 15.5 °C after 24 hours, slightly above the 15 °C target. A power outage interrupted logging, and the initial thermal transient was not well represented by the simplified model. The results helped identify improvements; this was a preliminary academic prototype, not a validated cold-chain solution.",
+      "tools": [
+        "Arduino",
+        "DS18B20",
+        "Excel Solver",
+        "Newton’s law of cooling",
+        "Thermal insulation"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/frozono-prototype.webp",
+          "alt": "Insulated prototype and temperature acquisition setup",
+          "width": 524,
+          "height": 392,
+          "caption": "Team report, Fig. 5. Reflective enclosure and experimental temperature-monitoring setup."
+        },
+        {
+          "type": "image",
+          "src": "assets/projects/frozono-regression.webp",
+          "alt": "Measured temperature and fitted exponential model",
+          "width": 533,
+          "height": 320,
+          "caption": "Team report, Fig. 8. Measured versus estimated temperature; a logging interruption left a gap in the experimental data."
+        }
+      ]
+    },
+    {
+      "id": "electrostatics",
+      "organization": "Tec · Electrodynamics I",
+      "symbol": "◇",
+      "category": "Research & Applied Physics",
+      "metadata": "Individual academic project · Apr 2026",
+      "title": "Electrostatics in prolate spheroidal coordinates",
+      "description": "Analytical derivations and numerical visualization of electric potentials, Legendre expansions and induced surface charge.",
+      "tags": [
+        "Legendre functions",
+        "Laplace equation",
+        "Python"
+      ],
+      "headline": "Analytical + numerical",
+      "headline_context": "Five electrodynamics problems",
+      "introduction": "This individual mini-project explored electrostatic problems whose geometry is naturally described by prolate spheroidal coordinates. I worked through several derivations and used Python to visualize potentials and induced charges around finite line charges and conducting spheroids.",
+      "metrics": [
+        {
+          "value": "5",
+          "label": "Analytical problem sets"
+        },
+        {
+          "value": "Python",
+          "label": "Computational visualization"
+        },
+        {
+          "value": "Pₙ / Qₙ",
+          "label": "Legendre functions"
+        }
+      ],
+      "contribution_heading": "Individual work",
+      "contribution": "I developed the analytical derivations and wrote the Python code used to evaluate expansions, plot electric potentials and explore the induced surface-charge density.",
+      "approach": [
+        "Compare polynomial and Legendre representations and use the integral representation of Legendre functions.",
+        "Solve potential problems using separation of variables, Havelock’s expansion and boundary conditions.",
+        "Evaluate the resulting series numerically and plot electric potentials and induced charge distributions."
+      ],
+      "outcome": "The project connected coordinate geometry, boundary conditions and special functions with numerical maps and charge-density plots. Some field illustrations in the coursework were qualitative approximations; the selected potential and density plots are computational results, not experimental measurements.",
+      "tools": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "Matplotlib",
+        "Legendre functions",
+        "Separation of variables",
+        "Boundary conditions"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/electrostatics-potential.webp",
+          "alt": "Computed electrostatic potential around a finite line charge",
+          "width": 1150,
+          "height": 898,
+          "caption": "Individual mini-project, P3. Numerical potential in the x–z plane from a Legendre expansion."
+        },
+        {
+          "type": "image",
+          "src": "assets/projects/electrostatics-density.webp",
+          "alt": "Induced surface charge density for two external charge distances",
+          "width": 1038,
+          "height": 639,
+          "caption": "Individual mini-project, P5(c). Calculated induced surface-charge density for c = 2a and c = 3a."
+        }
+      ]
+    },
+    {
+      "id": "magnetic-fields",
+      "organization": "Tec · Electrodynamics II",
+      "symbol": "✧",
+      "category": "Research & Applied Physics",
+      "metadata": "Individual academic project · Jun 2026",
+      "title": "Magnetic fields, coil configurations and induction",
+      "description": "Modeling circular current loops, Helmholtz and Maxwell coils, and electromagnetic energy flow in Python.",
+      "tags": [
+        "Biot–Savart law",
+        "Elliptic integrals",
+        "Python"
+      ],
+      "headline": "Field & energy maps",
+      "headline_context": "Uniform fields, gradients and induction",
+      "introduction": "The second electrodynamics mini-project focused on magnetic fields generated by circular currents and coil arrangements. I derived expressions for the field and vector potential and visualized the spatial behavior of induced electric fields and the Poynting vector.",
+      "metrics": [
+        {
+          "value": "3",
+          "label": "Coil families compared"
+        },
+        {
+          "value": "K(m), E(m)",
+          "label": "Complete elliptic integrals"
+        },
+        {
+          "value": "B, A, E, S",
+          "label": "Field and energy-flow quantities"
+        }
+      ],
+      "contribution_heading": "Individual work",
+      "contribution": "I carried out the derivations and coded the numerical field and potential plots. I compared the qualitative behavior of different coil geometries and interpreted how the near-field electromagnetic energy changes over an oscillation cycle.",
+      "approach": [
+        "Derive the circular-loop field and magnetic vector potential from the Biot–Savart law and elliptic integrals.",
+        "Superpose coil contributions and compare Helmholtz, anti-Helmholtz and Maxwell configurations.",
+        "Use Faraday’s law and the Poynting vector to examine electromagnetic energy flow in the modeled near field."
+      ],
+      "outcome": "The calculations and plots distinguish arrangements designed for an approximately uniform central field from those producing a near-linear gradient. The induction example illustrates periodic near-field energy exchange under the model assumptions. These are idealized academic calculations, not measurements of built coils.",
+      "tools": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "Matplotlib",
+        "Biot–Savart law",
+        "Faraday’s law",
+        "Poynting vector"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/magnetics-helmholtz.webp",
+          "alt": "Computed magnetic field of Helmholtz coils",
+          "width": 922,
+          "height": 714,
+          "caption": "Individual mini-project, Fig. 7. Vector-field map of the Helmholtz configuration."
+        },
+        {
+          "type": "image",
+          "src": "assets/projects/magnetics-poynting.webp",
+          "alt": "Poynting-vector flow lines around a circular loop",
+          "width": 808,
+          "height": 619,
+          "caption": "Individual mini-project, Fig. 17. Modeled electromagnetic energy-flow directions around an oscillating current loop."
+        }
+      ]
+    },
+    {
+      "id": "technology-limits",
+      "organization": "Tecnológico de Monterrey",
+      "symbol": "◈",
+      "category": "Science, Technology & Society",
+      "metadata": "Co-authored academic study · 2025",
+      "title": "Limits of technological progress",
+      "description": "Comparative analysis of technical and social barriers in AI, genetic modification, nuclear energy and cancer treatment.",
+      "tags": [
+        "Literature review",
+        "Comparative matrix",
+        "Technology ethics"
+      ],
+      "headline": "4 technologies",
+      "headline_context": "Technical and social dimensions",
+      "introduction": "Our interdisciplinary team explored whether technological progress is constrained only by engineering and economics, or also by ethics, regulation and social acceptance. The academic manuscript compares four fields through literature review and a qualitative matrix.",
+      "metrics": [
+        {
+          "value": "4",
+          "label": "Technology fields studied"
+        },
+        {
+          "value": "2",
+          "label": "Comparative dimensions"
+        },
+        {
+          "value": "30",
+          "label": "Pages of team manuscript"
+        }
+      ],
+      "contribution_heading": "My contribution",
+      "contribution": "My documented contributions included definitions, background, the artificial intelligence section, findings, conclusions and references.",
+      "approach": [
+        "Review concepts of technological progress and technical, ethical and social constraints.",
+        "Compare AI, genetic modification, nuclear energy and cancer treatment through a qualitative literature-based assessment.",
+        "Summarize the team’s qualitative judgments in a two-dimensional comparative matrix."
+      ],
+      "outcome": "The study identified recurring themes of technical feasibility, scalability, ethics and equitable access. The matrix reflects the team’s qualitative assessment at the time of writing, not measured or validated quantitative rankings. This is an academic manuscript, not a claimed peer-reviewed publication.",
+      "tools": [
+        "Qualitative research",
+        "Literature review",
+        "Comparative matrix",
+        "Technology ethics"
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/projects/technology-matrix.webp",
+          "alt": "Team matrix comparing technical and social limits across four technologies",
+          "width": 1150,
+          "height": 879,
+          "caption": "Team manuscript, p. 22. Qualitative placement of the four fields; the coordinates reflect the authors’ judgments, not empirical measurements."
+        }
+      ]
     }
   ]
 }
